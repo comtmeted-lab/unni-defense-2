@@ -1083,7 +1083,7 @@ function syncGameMusic() {
   playMusic((boss ? 'boss' : 'field') + clamp(currentSet, 1, 3));
 }
 /* ---------- 효과음 (Kenney CC0) : Web Audio 버퍼로 미리 읽어 두고 겹쳐 재생 ---------- */
-const SFX_FILES = ['place', 'upgrade', 'correct', 'wrong', 'token', 'pop', 'hit_warrior', 'hit_fairy', 'hit_wizard', 'hit_cat', 'fire', 'ice', 'push', 'base_hit', 'wink', 'nose', 'boss_appear', 'click', 'mom', 'taunt'];
+const SFX_FILES = ['place', 'upgrade', 'correct', 'wrong', 'token', 'pop', 'hit_warrior', 'hit_fairy', 'hit_wizard', 'hit_cat', 'fire', 'ice', 'push', 'base_hit', 'wink', 'nose', 'boss_appear', 'mom', 'taunt'];
 let SFX_VOL = .7;
 const Sfx = { buf: {}, last: {}, loading: false };
 function audioCtx() { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; return playTone.ctx || (playTone.ctx = new C()); }
@@ -1729,7 +1729,6 @@ function activateMotherTower(){
   for(const boss of activeBosses){const dmg=Math.max(1,Math.round(boss.maxHp*.12));damage(boss,dmg,'#ffd166','mom');ring(boss.x,boss.y-30,18,110,'#ffd166',.55,5);}
   banner('👩‍👧 엄마 등장!','엄마가 몹 '+count+'마리를 정리했어요',1.6);floatText(x,y-70,'엄마가 몹 '+count+'마리 정리 · 보스에게 최대 체력 12% 피해','#ffd166',19,1.4);ring(x,y,20,500,'#ffd166',.8,8);sfx('mom',1,0);updateTowerBar();
 }
-document.addEventListener('click',e=>{if(e.target.closest('button,.btn'))sfx('click',.5,.03);});
 function placeTower(x,y,type){if(type==='mom'){activateMotherTower();return;}const cost=TOWER[type].cost||1;if(G.tokens<cost)return;const tower={id:++uid,type,x,y,level:1,cd:.3,anim:.4};G.towers.push(tower);G.selectedTowerId=null;G.tokens-=cost;if(G.tokens<1)G.placing=null;sfx('place',1,0);ring(x,y,10,60,'#ffd166',.5,4);burst(x,y,'#ffd166',14);updateTowerBar();}
 
 /* =========================================================

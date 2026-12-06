@@ -14,7 +14,7 @@
 
 ## 효과음 (`sfx/`)
 Kenney (www.kenney.nl) — CC0
-- **Interface Sounds**: place(drop_002), upgrade(confirmation_002), correct(confirmation_001), wrong(error_004), pop(pluck_001), hit_wizard(glass_002), ice(glass_004), wink(glitch_002), boss_appear(bong_001), click(click_002), mom(maximize_006), taunt(error_006)
+- **Interface Sounds**: place(drop_002), upgrade(confirmation_002), correct(confirmation_001), wrong(error_004), pop(pluck_001), hit_wizard(glass_002), ice(glass_004), wink(glitch_002), boss_appear(bong_001), mom(maximize_006), taunt(error_006)
 - **50 RPG sound effects**: token(handleCoins), hit_warrior(knifeSlice), hit_fairy(drawKnife1), hit_cat(cloth2), fire(dropLeather), push(cloth4), base_hit(doorClose_4), nose(cloth3)
 
 ## 그 밖
