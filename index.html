@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>언니 디펜스 - 3세트 플레이</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#15131f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="언니디펜스">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#15131f;color:#f3eee6;font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
@@ -17,7 +25,8 @@ button{font-family:inherit;cursor:pointer}
 #sourcePrev,#heroPrev{width:68px;height:90px}
 #bossPrev{width:100px;height:131px}
 .familyNote{font-size:12px;color:#b9b1d6}
-#setup{position:fixed;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:min(960px,96vw,calc(92dvh * 16 / 9));height:min(92dvh,calc(96vw * 9 / 16));aspect-ratio:16 / 9;min-height:0;overflow:hidden;padding:12px 16px;background:#171422;border:1px solid #51486e;border-radius:16px;box-shadow:0 12px 42px #0008;display:flex;flex-direction:column}
+/* 준비 화면은 960×540 한 장으로 만들고, 화면 크기에 맞춰 통째로 줄이거나 키운다 (fitSetup) */
+#setup{position:fixed;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--setup-scale,1));transform-origin:center;width:960px;height:540px;min-height:0;overflow:hidden;padding:12px 16px;background:#171422;border:1px solid #51486e;border-radius:16px;box-shadow:0 12px 42px #0008;display:flex;flex-direction:column}
 #setup h1{font-size:23px;line-height:1.12;flex:none}
 #setup h1 small{font-size:14px;color:#b9b1d6;font-weight:500;margin-left:6px}
 .lead{color:#c9c1e6;font-size:12px;line-height:1.35;margin:4px 0 8px;flex:none}
@@ -36,7 +45,7 @@ button{font-family:inherit;cursor:pointer}
 .tab.on{border-color:#ffd166;color:#fff;background:#2e2850}
 .chip{border:2px solid transparent;background:#1a1729;color:#ddd;border-radius:20px;padding:5px 12px;font-size:13px;font-weight:700}
 .chip.on{color:#fff}
-#editor{width:min(100%,30vh);max-width:230px;aspect-ratio:1;touch-action:none;border-radius:10px;display:block;background:#1a1729;margin:0 auto}
+#editor{width:min(100%,162px);max-width:230px;aspect-ratio:1;touch-action:none;border-radius:10px;display:block;background:#1a1729;margin:0 auto}
 .note{font-size:12px;color:#a59fc4;margin-top:8px;line-height:1.5}
 .previews{display:flex;gap:8px;align-items:flex-end;justify-content:center;margin:5px 0 3px;background:radial-gradient(#3b335c,#221e34 70%);border-radius:12px;padding:5px}
 .previews figure{text-align:center;font-size:12px;color:#cfc8ea}
@@ -46,7 +55,7 @@ button{font-family:inherit;cursor:pointer}
 #setup.image-step #setupLeftPanel{display:flex;flex-direction:column;justify-content:center;gap:8px}
 #setup.image-step #setupLeftPanel>:not(#sceneHeading):not(#scenePickers){display:none!important}
 #setup.image-step #setupRightPanel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
-#setup.image-step #setupRightPanel>:not(#startBtn):not(#setupStepNav):not(#quizAgePicker){display:none!important}
+#setup.image-step #setupRightPanel>:not(#startBtn):not(#continueBtn):not(#setupStepNav):not(#quizAgePicker){display:none!important}
 #quizAgePicker{width:min(100%,360px);padding:8px 10px;background:#1a1729;border:1px solid #51486e;border-radius:10px;text-align:center}
 #quizAgePicker strong{display:block;margin-bottom:6px;color:#ffd166;font-size:13px}
 #quizAgeOptions{display:flex;gap:6px}
@@ -99,45 +108,15 @@ button{font-family:inherit;cursor:pointer}
 .stats{display:flex;gap:10px;justify-content:center;margin:10px 0 14px}
 .stats div{background:#1a1729;border-radius:10px;padding:8px 12px;font-size:13px;color:#cfc8ea}
 .stats b{display:block;font-size:20px;color:#fff}
-#rotate{display:none;position:fixed;inset:0;background:#15131f;z-index:9;align-items:center;justify-content:center;flex-direction:column;gap:12px;font-size:18px;font-weight:700;text-align:center}
-@media (orientation:portrait) and (max-width:820px){ body.ingame #rotate{display:flex} }
-@media (max-width:700px){
-  #setup{padding:8px 9px;height:min(92dvh,calc(96vw * 9 / 16))}
-  #setup h1{font-size:19px;line-height:1.12}
-  #setup h1 small{font-size:11px;margin-left:3px}
-  .lead{font-size:10px;line-height:1.25;margin:2px 0 5px}
-  .cols{display:grid;grid-template-columns:1.05fr .95fr;gap:6px}
-  .panel{min-width:0;width:100%;padding:6px;margin:0}
-  .tabs{margin-bottom:5px}.tab{padding:5px 3px;font-size:11px}.row{gap:4px;margin-bottom:5px}.btn{padding:6px 8px;font-size:11px}.chip{padding:4px 7px;font-size:10px}.familyNote,.note{font-size:9px;line-height:1.2}.previews figure{font-size:9px}.previews{gap:4px;padding:3px}.setupTip{margin-top:5px;padding:4px 8px;min-height:34px}.setupTip .step{font-size:11px}.howto{font-size:10px;line-height:1.2}
-  .btn.file{max-width:100%;white-space:normal}
-  #startBtn{position:static;transform:none;width:100%;max-width:none;z-index:auto;box-shadow:none}
-}
-@media (orientation:portrait) and (max-width:900px){
-  #setup{left:50%;top:2dvh;transform:translateX(-50%);width:min(96vw,560px);height:96dvh;max-height:96dvh;aspect-ratio:auto;padding:9px;overflow:hidden}
-  #setup h1{font-size:20px;line-height:1.1}
-  #setup h1 small{font-size:11px;margin-left:3px}
-  #setup .lead{font-size:11px;line-height:1.25;margin:3px 0 6px}
-  #setup .cols{display:flex;flex:1;flex-direction:column;gap:7px;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
-  #setup .panel{flex:0 0 auto!important;width:100%;min-height:0;overflow:visible;padding:8px}
-  #setupLeftPanel{min-height:350px!important}
-  #setupRightPanel{min-height:210px!important}
-  #editor{width:min(68vw,30vh,230px)}
-  #setup.image-step .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(116px,.7fr);grid-template-rows:minmax(0,1fr);gap:6px;overflow:hidden;padding:0}
-  #setup.image-step #setupLeftPanel,#setup.image-step #setupRightPanel{min-height:0!important;flex:0 0 auto!important;padding:6px;overflow:hidden}
-  #setup.image-step .scenePicker{gap:5px;padding:5px}
-  #setup.image-step .scenePicker .btn.file{font-size:10px;line-height:1.15;padding:5px}
-  #setup.image-step .scenePicker img{width:50px;height:50px}
-  #setup.image-step #startBtn{width:100%;height:auto;min-height:72px;padding:10px 4px;font-size:17px;line-height:1.2}
-  #setup.image-step #backStep{padding:5px 10px;font-size:11px}
-  #setup .setupTip{margin-top:5px}
-}
-@media (orientation:landscape) and (max-width:900px) and (max-height:520px){
-  #setup{height:94dvh;max-height:94dvh;aspect-ratio:auto;width:min(96vw,calc(94dvh * 16 / 9),960px)}
-  #setup:not(.image-step) .cols{overflow-y:auto;overflow-x:hidden;grid-auto-rows:max-content;align-content:start}
-  #setup:not(.image-step) .panel{height:max-content;max-height:none;overflow:visible}
-  #setup.image-step .cols{grid-template-columns:1.05fr .95fr;grid-template-rows:minmax(0,1fr);overflow:hidden;align-content:stretch}
-  #setup.image-step #setupLeftPanel,#setup.image-step #setupRightPanel{min-height:0;overflow:hidden}
-}
+#rotate{display:none;position:fixed;inset:0;background:#15131f;z-index:9;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:24px;font-size:18px;font-weight:700;text-align:center;word-break:keep-all;line-height:1.45}
+/* 휴대폰 세로 화면이면 캐릭터 선택부터 가로 안내 */
+@media (orientation:portrait) and (max-width:820px){ #rotate{display:flex} }
+/* 전체화면 버튼 (지원하지 않는 기기에서는 숨김) */
+.fsBtn{border:2px solid #9ad7ff;border-radius:9px;padding:6px 8px;background:rgba(30,26,45,.98);color:#fff;font-weight:800;font-size:12px;white-space:nowrap;min-height:34px}
+#setupFs{position:absolute;right:14px;top:10px;min-height:30px;padding:4px 10px}
+/* 세트 이어하기 */
+#continueBtn{width:min(100%,360px);margin:0;padding:12px;font-size:17px;background:linear-gradient(#5ad19a,#2f9d6c)}
+.saveNote{font-size:11px;color:#b8f0d4;text-align:center}
 </style>
 </head>
 <body>
@@ -145,6 +124,7 @@ button{font-family:inherit;cursor:pointer}
 <!-- ================= 준비 화면 ================= -->
 <div id="setup">
   <h1>🛡️ 언니 디펜스 <small>사진 합성 · 4웨이브 × 3세트</small></h1>
+  <button class="fsBtn" id="setupFs" type="button" aria-label="전체화면 켜기">⛶ 전체화면</button>
   <p class="lead">① 보스 얼굴을 고르고 ② 내 캐릭터를 선택한 뒤 ③ 원하면 결과 이미지를 추가하세요.<br>총 3세트, 12웨이브를 진행합니다. 휴대폰은 가로 화면을 권장해요.</p>
   <div class="cols">
     <div class="panel" id="setupLeftPanel">
@@ -186,6 +166,7 @@ button{font-family:inherit;cursor:pointer}
       <div id="setupStepNav" class="row" style="justify-content:space-between"><button class="btn ghost" id="backStep">이전</button><span id="stepLabel" class="step">1 / 3 · 보스 얼굴</span><button class="btn" id="nextStep">다음</button></div>
       <div id="quizAgePicker" aria-label="퀴즈 연령 수준 선택"><strong>난이도 설정 (퀴즈 수준)</strong><div id="quizAgeOptions"><button type="button" class="quizAgeChoice" data-quiz-age="preschool" aria-pressed="false">유치부<br>쉬움</button><button type="button" class="quizAgeChoice on" data-quiz-age="elementary" aria-pressed="true">초등부<br>보통</button><button type="button" class="quizAgeChoice" data-quiz-age="middle" aria-pressed="false">중등부<br>어려움</button></div><small id="quizAgeHint"></small></div>
       <button class="btn big hidden" id="startBtn">게임 시작 ▶</button>
+      <button class="btn big hidden" id="continueBtn" type="button">이어하기</button>
     </div>
   </div>
   <div class="setupTip"><div class="step hidden" id="tipHeading">(게임 TIP)</div><ul class="howto hidden" id="howto"></ul></div>
@@ -203,7 +184,7 @@ button{font-family:inherit;cursor:pointer}
         <div class="pill">남은 적 <span id="leftText">0</span></div>
       </div>
       <div id="bossHud" class="hidden"><span id="bossHudLabel">언니 게이지</span><span id="bossHudCount"></span><div id="bossHudTrack"><div id="bossHudFill"></div></div></div>
-      <div id="hudActions"><button id="speedOption" type="button" aria-label="플레이 속도 옵션 열기">⚙ ×1</button><button id="playToggle" type="button" aria-label="게임 일시정지">Ⅱ 일시정지</button></div>
+      <div id="hudActions"><button class="fsBtn" type="button" aria-label="전체화면 켜기">⛶ 전체화면</button><button id="speedOption" type="button" aria-label="플레이 속도 옵션 열기">⚙ ×1</button><button id="playToggle" type="button" aria-label="게임 일시정지">Ⅱ 일시정지</button></div>
     </div>
     <div id="tokenBadge">토큰 <span id="tokenText">1</span> · 타워 <span id="towerLimitText">0</span></div>
     <div id="towerBar">
@@ -235,6 +216,7 @@ button{font-family:inherit;cursor:pointer}
         <img id="successScene" class="reactionImage hidden" alt="게임 성공 이미지">
         <div class="stats" id="rStats"></div>
         <div class="row" style="justify-content:center;margin:0">
+          <button class="btn hidden" id="setRetryBtn" type="button" style="background:#2f9d6c">세트부터 다시 하기</button>
           <button class="btn" id="retryBtn">다시 하기</button>
           <button class="btn ghost" id="remakeBtn">캐릭터·보스 다시 만들기</button>
           <button class="btn ghost" id="exitBtn">게임 종료</button>
@@ -243,7 +225,7 @@ button{font-family:inherit;cursor:pointer}
     </div>
   </div>
 </div>
-<div id="rotate"><div style="font-size:48px">📱↻</div><strong>가로 화면으로 플레이해 주세요</strong><span>휴대폰을 가로로 돌리면 게임이 이어집니다.</span></div>
+<div id="rotate"><div style="font-size:48px">📱↻</div><strong>휴대폰을 가로로 돌려 주세요</strong><span>캐릭터 선택부터 게임까지 가로 화면으로 진행해요.</span><span style="font-size:13px;color:#b9b1d6">주소창이 화면을 가리면 ⛶ 전체화면 버튼이나 홈 화면에 추가를 이용하세요.</span></div>
 
 <script>
 'use strict';
@@ -794,7 +776,7 @@ const GAME_TIPS=[
 ];
 function renderGameTips(){const list=$('howto'),item=shuffle(GAME_TIPS.slice())[0];list.innerHTML=`<li>${item}</li>`;}
 function showSetupStep(step){setupStep=clamp(step,1,3);const bossTab=document.querySelector('.tab[data-target="boss"]'),heroTab=document.querySelector('.tab[data-target="hero"]');$('setup').classList.toggle('image-step',setupStep===3);bossTab.disabled=setupStep!==1;heroTab.disabled=setupStep!==2;
-  $('scenePickers').classList.toggle('hidden',setupStep!==3);$('sceneHeading').classList.toggle('hidden',setupStep!==3);$('setupStepNav').classList.remove('hidden');$('nextStep').classList.toggle('hidden',setupStep===3);$('startBtn').classList.toggle('hidden',setupStep!==3);
+  $('scenePickers').classList.toggle('hidden',setupStep!==3);$('sceneHeading').classList.toggle('hidden',setupStep!==3);$('setupStepNav').classList.remove('hidden');$('nextStep').classList.toggle('hidden',setupStep===3);$('startBtn').classList.toggle('hidden',setupStep!==3);syncContinueBtn();
   $('stepLabel').textContent=['','1 / 3 · 보스 얼굴','2 / 3 · 내 캐릭터','3 / 3 · 옵션 이미지'][setupStep];$('backStep').disabled=setupStep===1;$('nextStep').textContent='다음';$('tipHeading').classList.remove('hidden');$('howto').classList.remove('hidden');renderGameTips();
   if(setupStep===1){editTarget='boss';bossTab.classList.add('on');heroTab.classList.remove('on');$('sourceFigure').classList.remove('hidden');$('bossStyles').classList.remove('hidden');}
   else $('bossStyles').classList.add('hidden');
@@ -877,12 +859,13 @@ $('clearFamily').onclick = () => {
    ========================================================= */
 const cv = $('cv'), ctx = cv.getContext('2d');
 let RATIO = 1, bgCanvas = null;
+// v2 전용 맵 (디펜스1과 다른 경로, 난이도는 Node 시뮬레이션으로 맞춤)
 const PATHS = [
-  [[-40,145],[250,145],[250,370],[520,370],[520,155],[780,155],[780,340],[880,340]],
-  [[-40,110],[180,110],[180,390],[360,390],[360,240],[520,240],[520,390],[690,390],[690,145],[850,145],[850,340],[880,340]],
-  [[-40,75],[110,75],[110,175],[235,175],[235,95],[340,95],[340,250],[455,250],[545,250],[545,325],[680,325],[680,265],[815,265],[815,340]],
+  [[-40,330],[260,330],[260,130],[460,130],[460,300],[640,300],[640,140],[780,140],[780,340],[880,340]], // 1세트: 지그재그
+  [[-40,420],[300,420],[300,150],[620,150],[620,340],[880,340]], // 2세트: 긴 직선의 큰 S자
+  [[-40,95],[150,95],[150,200],[380,200],[380,300],[600,300],[600,200],[760,200],[760,340],[880,340]], // 3세트: 위 입구
 ];
-const SET3_SECOND_PATH=[[-40,415],[110,415],[110,315],[235,315],[235,405],[340,405],[340,250],[455,250],[545,250],[545,325],[680,325],[680,265],[815,265],[815,340]];
+const SET3_SECOND_PATH=[[-40,415],[150,415],[150,300],[380,300],[600,300],[600,200],[760,200],[760,340],[880,340]]; // 3세트: 아래 입구 → 가운데서 합류
 let PATH = PATHS[0], SEG = [], PATH_LEN = 0, ROUTES=[];
 function routeData(points){const segments=[];let length=0;for(let i=0;i<points.length-1;i++){const[x1,y1]=points[i],[x2,y2]=points[i+1],len=Math.hypot(x2-x1,y2-y1);segments.push({x1,y1,x2,y2,len,start:length});length+=len;}return{points,segments,length};}
 function rebuildPathSegments(){ROUTES=[routeData(PATH)];if(currentSet===3)ROUTES.push(routeData(SET3_SECOND_PATH));SEG=ROUTES[0].segments;PATH_LEN=ROUTES[0].length;}
@@ -993,7 +976,7 @@ function makeBg() {
   else if(currentSet===2){g.fillStyle=theme.accent;g.beginPath();g.moveTo(29,cy0-45);g.lineTo(37,cy0-64);g.lineTo(45,cy0-45);g.closePath();g.fill();g.fillStyle='#fff';g.fillRect(119,cy0-61,18,15);g.fillStyle='#333';g.fillRect(122,cy0-58,12,2);g.fillRect(122,cy0-53,9,2);}
   else{g.fillStyle='#f2e6c4';g.fillRect(27,cy0-62,17,21);g.fillRect(120,cy0-62,17,21);g.strokeStyle='#765d4c';g.lineWidth=1.5;g.strokeRect(27,cy0-62,17,21);g.strokeRect(120,cy0-62,17,21);g.fillStyle='#d3a856';g.fillRect(30,cy0-58,11,2);g.fillRect(123,cy0-58,11,2);}
   g.fillStyle='#fff';g.font='900 15px sans-serif';g.textAlign='center';g.fillText(SET_NAMES[currentSet-1]+' 입구',82,cy0-49);g.textAlign='left';
-  if(currentSet===3){const ey=SET3_SECOND_PATH[0][1];g.fillStyle='rgba(28,20,28,.72)';rrect(g,12,ey-37,132,31,8);g.fill();g.fillStyle=theme.sign;rrect(g,16,ey-41,132,31,8);g.fill();g.strokeStyle=theme.accent;g.lineWidth=2;g.strokeRect(20,ey-37,124,23);g.fillStyle='#fff';g.font='900 13px sans-serif';g.textAlign='center';g.fillText('독서실 2번 입구',82,ey-21);g.textAlign='left';}
+  if(currentSet===3){const ey=SET3_SECOND_PATH[0][1];g.fillStyle='rgba(28,20,28,.72)';rrect(g,12,ey-69,132,31,8);g.fill();g.fillStyle=theme.sign;rrect(g,16,ey-73,132,31,8);g.fill();g.strokeStyle=theme.accent;g.lineWidth=2;g.strokeRect(20,ey-69,124,23);g.fillStyle='#fff';g.font='900 13px sans-serif';g.textAlign='center';g.fillText('독서실 2번 입구',82,ey-53);g.textAlign='left';}
   return c;
 }
 
@@ -1010,9 +993,22 @@ function fit() {
     bgCanvas = makeBg();
   }
 }
-function refitGame(){if(!$('game').classList.contains('hidden'))fit();}
+function refitGame(){if(!$('game').classList.contains('hidden'))fit();fitSetup();}
+// 준비 화면(960×540)을 화면에 꼭 맞게 줄이거나 키움 → 가로 휴대폰에서도 안쪽 내용이 잘리지 않음
+function fitSetup(){const v=window.visualViewport,vw=v?.width||innerWidth,vh=v?.height||innerHeight;$('setup').style.setProperty('--setup-scale',Math.min(vw*.98/960,vh*.96/540,1.6).toFixed(4));}
 addEventListener('resize',refitGame);addEventListener('orientationchange',()=>setTimeout(refitGame,120));
 if(window.visualViewport)window.visualViewport.addEventListener('resize',refitGame);
+fitSetup();
+// 전체화면: 버튼으로 켜고 끔 (주소창 숨김). 지원하지 않는 기기(아이폰 등)에서는 버튼을 숨기고 홈 화면 추가를 안내
+const fsTarget=document.documentElement;
+function fsActive(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
+function fsSupported(){return !!(fsTarget.requestFullscreen||fsTarget.webkitRequestFullscreen);}
+function lockLandscape(){try{const p=screen.orientation?.lock?.('landscape');if(p?.catch)p.catch(()=>{});}catch{}}
+function toggleFullscreen(){try{if(fsActive()){const p=(document.exitFullscreen||document.webkitExitFullscreen).call(document);if(p?.catch)p.catch(()=>{});}else{const p=(fsTarget.requestFullscreen||fsTarget.webkitRequestFullscreen).call(fsTarget);if(p?.then)p.then(lockLandscape).catch(()=>{});}}catch{}}
+function syncFsButtons(){const on=fsActive(),ok=fsSupported();document.querySelectorAll('.fsBtn').forEach(b=>{b.classList.toggle('hidden',!ok);b.textContent=on?'↙ 화면 복귀':'⛶ 전체화면';b.setAttribute('aria-label',on?'전체화면 끄기':'전체화면 켜기');});}
+document.querySelectorAll('.fsBtn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();toggleFullscreen();}));
+['fullscreenchange','webkitfullscreenchange'].forEach(n=>document.addEventListener(n,()=>{syncFsButtons();setTimeout(refitGame,60);}));
+syncFsButtons();
 
 /* =========================================================
    게임 상태
@@ -1020,7 +1016,7 @@ if(window.visualViewport)window.visualViewport.addEventListener('resize',refitGa
 const HERO = { range: 155, cd: .62, dmg: 6, speed: 155 };
 const TOWER = { stop: { range: 105, cd: 4.6, dmg: 1, cost: 1 }, push: { range: 105, cd: 3.8, dmg: 2, cost: 1 }, arrow: { range: 190, cd: 1.15, dmg: 8, cost: 1 }, fire: { range: 88, cd: 2.0, dmg: 12, cost: 1 }, mom: { range: 76, cd: 9999, dmg: 0, cost: 3 } };
 // 밸런스 표 (2026-12-06 v2 조정): 타워 개수 제한 없음 · 처치 수로 토큰 수급 · 웨이브 클리어 보너스
-const BAL={upDmg:.35,upRange:.1,upCd:.88,maxLv:[1,2,4],upCost:{2:2,3:3,4:4},setBonus:[0,4,8],startTokens:4,killsPerToken:30,waveBonus:1,mobWaveHp:[1,1.25,1.5,1.55],setMobHp:.35,setBossHp:.55,setFirstBoss:1.5,farSummon:{first:3,base:6,perWave:.5,min:3,count:2,gap:100}}; // setFirstBoss: 2·3세트 첫 보스 체력 보정(세트 시작 웨이브가 너무 쉬워지지 않게)
+const BAL={upDmg:.35,upRange:.1,upCd:.88,maxLv:[1,2,4],upCost:{2:2,3:3,4:4},setBonus:[0,4,8],startTokens:4,killsPerToken:30,waveBonus:1,mobWaveHp:[1,1.25,1.5,1.55],setMobMul:[1,1.55,2.1],setBossMul:[1,1.85,2.8],setFirstBoss:1.5,farSummon:{first:3,base:6,perWave:.5,min:3,count:2,gap:100}}; // setFirstBoss: 2·3세트 첫 보스 체력 보정(세트 시작 웨이브가 너무 쉬워지지 않게)
 function maxTowerLevel(){return BAL.maxLv[currentSet-1]??1;}
 function towerCount(){return G.towers.filter(t=>t.type!=='mom').length;}
 const TOWER_META={stop:{name:'얼음 타워',icon:'❄️',hint:'적을 잠시 멈춰요'},push:{name:'밀치기 타워',icon:'💨',hint:'적을 뒤로 밀어요'},arrow:{name:'화살 타워',icon:'🏹',hint:'긴 사거리 · 단일 공격'},fire:{name:'불꽃 타워',icon:'🔥',hint:'짧은 사거리 · 범위 공격'},mom:{name:'엄마 타워',icon:'👩‍👧',hint:'3개 사용 · 적 정리'}};
@@ -1109,13 +1105,13 @@ function burst(x, y, color, n = 10, sp = 140) {
 
 function spawn(kind, dist = 0, route = 0) {
   const d = ENEMY[kind];
-  let scale=(1+(currentSet-1)*BAL.setMobHp)*(BAL.mobWaveHp[BOSS_INFO[bossType].wave-1]||1);if(d.fireOnly)scale=1+(scale-1)*.5; // 불꽃 몹은 불꽃 타워로만 잡혀서 증가를 절반만
+  let scale=(BAL.setMobMul[currentSet-1]||1)*(BAL.mobWaveHp[BOSS_INFO[bossType].wave-1]||1);if(d.fireOnly)scale=1+(scale-1)*.5; // 불꽃 몹은 불꽃 타워로만 잡혀서 증가를 절반만
   const hp=Math.round(d.hp*scale);
   G.enemies.push({ id: ++uid, kind, hp, maxHp: hp, speed: d.speed*(1+(currentSet-1)*.04), r: d.r, dist, route:ROUTES[route]?route:0, frozen: 0, push: 0, hitT: 0, x: 0, y: 0, fireOnly: !!d.fireOnly, immuneControl: !!d.immuneControl });
 }
 function spawnBoss(index = 0, route = index % Math.max(1,ROUTES.length)) {
   const info = BOSS_INFO[bossType];
-  const wave = info.wave, hp = Math.round(info.hp * (.58 + wave * .04) * (1+(currentSet-1)*BAL.setBossHp) * (wave===1&&currentSet>1?BAL.setFirstBoss:1));
+  const wave = info.wave, hp = Math.round(info.hp * (.58 + wave * .04) * (BAL.setBossMul[currentSet-1]||1) * (wave===1&&currentSet>1?BAL.setFirstBoss:1));
   const b = { id: ++uid, kind: 'boss', hp, maxHp: hp, speed: 13 + wave * .7 + (currentSet-1)*1.2, r: 48, dist: currentSet===3?0:index*150, route:ROUTES[route]?route:0, frozen: 0, push: 0, hitT: 0, x: 0, y: 0, summonT: Math.max(5.5, 10 - wave * .7 - (currentSet-1)*.8), talkT: index===0?3.5:2, attackT: 2.5 + index * 1.35, say: index===0?{text:'언니 왔다!',t:0}:null };
   G.enemies.push(b); G.bossesAlive = (G.bossesAlive||0)+1; G.boss = b;if(b.say)G.speechBossId=b.id;
 }
@@ -1317,7 +1313,7 @@ function render() {
   drawPlacementPreview(); drawFx(); drawBanner();
   if (G.placing) {
     ctx.fillStyle = 'rgba(20,16,35,.8)'; rrect(ctx, 330, 406, 300, 30, 10); ctx.fill();
-    ctx.fillStyle = '#ffd166'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('빛나는 자리를 눌러 타워를 설치하세요', 480, 426); ctx.textAlign = 'left';
+    ctx.fillStyle = '#ffd166'; ctx.font = 'bold 15px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(G.drag ? (G.pointer ? '손을 떼면 여기에 설치돼요' : '맵 위로 끌어 오세요') : '타워를 끌어다 원하는 자리에 놓으세요', 480, 426); ctx.textAlign = 'left';
   }
 }
 function drawHeroShot(s) {
@@ -1361,7 +1357,9 @@ function drawPlacementPreview() {
   const {x, y} = G.pointer, ok = towerSpotValid(x, y);
   const rg=RANGE_STYLE[G.placing];drawRangeArea(x,y,TOWER[G.placing].range,rg.color,!ok);
   ctx.save();ctx.setLineDash([10,7]);ctx.strokeStyle=ok?rg.color:'#ff5e5e';ctx.lineWidth=3;ctx.shadowColor=ok?rg.color:'#ff4242';ctx.shadowBlur=12;circ(ctx,x,y,TOWER[G.placing].range);ctx.stroke();ctx.setLineDash([]);ctx.shadowBlur=0;ctx.restore();
-  ctx.beginPath(); ctx.arc(x, y, 12, 0, TAU); ctx.fillStyle = ok ? rg.color : '#ff7777'; ctx.fill();
+  // 설치 전 그림자: 반투명 타워 (못 놓는 자리는 빨간 X)
+  drawTower({ id: -1, type: G.placing, x, y, level: 1, anim: 0, ghost: ok ? .55 : .3 });
+  if (!ok) { ctx.save(); ctx.strokeStyle = '#ff5e5e'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - 12, y - 30); ctx.lineTo(x + 12, y - 6); ctx.moveTo(x + 12, y - 30); ctx.lineTo(x - 12, y - 6); ctx.stroke(); ctx.restore(); }
 }
 function drawBase() {
   const sx = G.baseShake > 0 ? rand(-3, 3) : 0, x = BASE.x + sx, y = BASE.y;
@@ -1464,7 +1462,7 @@ function drawTowerBody(t, x, y, L) {
 }
 function drawTower(t) {
   const pulse = 1 + t.anim * .35, x = t.x, y = t.y;
-  ctx.save(); ctx.globalAlpha = t.disabled > 0 ? .35 : 1; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  ctx.save(); ctx.globalAlpha = t.ghost || (t.disabled > 0 ? .35 : 1); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   const rg = RANGE_STYLE[t.type], stats = towerStats(t), L = TOWER_LOOK[t.type] || TOWER_LOOK.arrow, lv = t.level || 1;
   if (G.selectedTowerId === t.id) drawRangeArea(x, y, stats.range, rg.color);
   ctx.save(); ctx.translate(x, y + 8); ctx.scale(pulse, pulse); ctx.translate(-x, -y - 8);
@@ -1694,22 +1692,45 @@ function updateTowerBar() {
 }
 $('upgradeButton').onclick=upgradeSelectedTower;
 $('upgradeClose').onclick=()=>{G.selectedTowerId=null;updateUpgradePanel();};
+// 타워 설치: 버튼에서 맵으로 끌어다 놓기. 끄는 동안 반투명 그림자로 미리 보여 줌.
+// 버튼을 짧게 누르면 선택만 되고, 맵을 누른 채 끌어서 위치를 맞춘 뒤 손을 떼면 설치.
+const DRAG_LIFT = 46; // 터치일 때 손가락에 가리지 않게 그림자를 위로 띄움
+function dragPoint(e) { const r = cv.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return null; const over = document.elementFromPoint(e.clientX, e.clientY); if (over && over.closest('#towerBar,#hud')) return null; const p = toLogical(e); if (G.drag && G.drag.touch) p.y -= DRAG_LIFT; return p; }
 document.querySelectorAll('.tbtn').forEach(b => b.addEventListener('pointerdown', e => {
-  e.stopPropagation(); G.selectedTowerId=null; updateUpgradePanel(); if (G.tokens < (TOWER[b.dataset.type]?.cost||1)) return;
+  e.stopPropagation(); e.preventDefault(); G.selectedTowerId=null; updateUpgradePanel(); if (G.tokens < (TOWER[b.dataset.type]?.cost||1)) return;
   if(b.dataset.type==='mom'){activateMotherTower();return;}
-  G.placing = G.placing === b.dataset.type ? null : b.dataset.type; updateTowerBar();
+  if (G.phase === 'quiz' || G.phase === 'end') return;
+  const was = G.placing === b.dataset.type; G.placing = b.dataset.type; G.pointer = null;
+  G.drag = { id: e.pointerId, touch: e.pointerType !== 'mouse', fromBar: true, toggleOff: was, sx: e.clientX, sy: e.clientY, moved: false };
+  updateTowerBar();
 }));
+addEventListener('pointermove', e => {
+  if (!G.drag || e.pointerId !== G.drag.id) return;
+  if (Math.hypot(e.clientX - G.drag.sx, e.clientY - G.drag.sy) > 10) G.drag.moved = true;
+  G.pointer = dragPoint(e);
+});
+function endTowerDrag(e) {
+  if (!G.drag || e.pointerId !== G.drag.id) return;
+  const d = G.drag; G.drag = null;
+  if (e.type === 'pointercancel') { G.pointer = null; if (d.fromBar) G.placing = null; updateTowerBar(); return; }
+  if (d.fromBar && !d.moved) { if (d.toggleOff) G.placing = null; G.pointer = null; updateTowerBar(); return; } // 짧게 누름: 선택만 (다시 누르면 해제)
+  const p = G.pointer; G.pointer = null;
+  if (p && G.placing && towerSpotValid(p.x, p.y)) { placeTower(p.x, p.y, G.placing); G.placing = null; }
+  else if (d.fromBar) G.placing = null; // 맵 밖·못 놓는 자리에 놓으면 취소
+  updateTowerBar();
+}
+addEventListener('pointerup', endTowerDrag); addEventListener('pointercancel', endTowerDrag);
 
 function toLogical(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; }
-cv.addEventListener('pointermove', e => { G.pointer = toLogical(e); });
+cv.addEventListener('pointermove', e => { if (!G.drag) G.pointer = toLogical(e); });
 cv.addEventListener('pointerdown', e => {
   e.preventDefault();
   if (G.phase === 'quiz' || G.phase === 'end') return;
   const p = toLogical(e);
   G.pointer = p;
-  if (G.placing) {
-    if (towerSpotValid(p.x, p.y)) { placeTower(p.x, p.y, G.placing); return; }
-    G.placing=null;G.selectedTowerId=null;updateTowerBar();return;
+  if (G.placing) { // 선택된 타워: 누른 채 끌어서 위치를 맞추고, 떼면 설치
+    G.drag = { id: e.pointerId, touch: e.pointerType !== 'mouse', fromBar: false };
+    G.pointer = dragPoint(e); return;
   }
   let towerHit=null,towerDist=28;
   for(const t of G.towers){const d=Math.hypot(p.x-t.x,p.y-t.y);if(d<towerDist){towerHit=t;towerDist=d;}}
@@ -1860,7 +1881,7 @@ function answerQuiz(btn, ok, ans) {
 function advanceWave() {
   const wave=BOSS_INFO[bossType].wave;
   let nextType=LEVELS.find(t=>BOSS_INFO[t].wave===wave+1);
-  if(!nextType){if(currentSet>=3){showResult(true);return;}const recovered=G.towers.reduce((n,t)=>n+(t.type==='mom'?0:towerInvested(t)),0);const keep={baseHp:G.baseHp,energy:G.energy,tokens:G.tokens+recovered,kills:G.kills,qt:G.quizTotal||0,qr:G.quizRight||0};currentSet++;setPathForSet(currentSet);bossType=LEVELS[0];rebuildSprites();resetGame();G.baseHp=keep.baseHp;G.energy=keep.energy;G.tokens=keep.tokens+(BAL.setBonus[currentSet-1]||0);G.kills=keep.kills;G.quizTotal=keep.qt;G.quizRight=keep.qr;G.towers=[];G.enemies=[];G.shots=[];G.queue=waveQueue();G.spawnT=G.queue[0].delay;G.phase='setPrep';G.banner={text:currentSet+'세트 · '+SET_NAMES[currentSet-1],sub:'기존 타워를 회수했어요. 새 경로에 다시 배치한 뒤 ▶ 시작을 누르세요.',t:0,dur:99999};$('waveText').textContent='Wave 1/4';updateHud();updateTowerBar();syncPlayToggle();return;}
+  if(!nextType){if(currentSet>=3){showResult(true);return;}const recovered=G.towers.reduce((n,t)=>n+(t.type==='mom'?0:towerInvested(t)),0);enterSetPrep(currentSet+1,{baseHp:G.baseHp,energy:G.energy,tokens:G.tokens+recovered+(BAL.setBonus[currentSet]||0),kills:G.kills,qt:G.quizTotal||0,qr:G.quizRight||0},'기존 타워를 회수했어요. 새 경로에 다시 배치한 뒤 ▶ 시작을 누르세요.');return;}
   const keep = { baseHp: G.baseHp, energy: G.energy, tokens: G.tokens, towers: G.towers.map(t => ({...t})), kills: G.kills, qt:G.quizTotal||0, qr:G.quizRight||0 };
   bossType = nextType; rebuildSprites(); resetGame();
   G.baseHp = keep.baseHp; G.energy = keep.energy; G.tokens = keep.tokens + BAL.waveBonus; G.towers = keep.towers; G.kills = keep.kills; G.quizTotal=keep.qt; G.quizRight=keep.qr;
@@ -1870,7 +1891,24 @@ function advanceWave() {
   banner(SET_NAMES[currentSet-1]+' '+currentSet+'세트 · Wave '+BOSS_INFO[bossType].wave, '클리어 보너스 토큰 +'+BAL.waveBonus+' · 이번 웨이브도 함께 막아내요!', 2.3);syncPlayToggle();
 }
 
+// ===== 세트 저장: 2·3세트 시작 시점을 기기에 저장 → 지거나 새로고침해도 그 세트부터 다시. 게임 종료·완전 승리·새 게임이면 지움 =====
+const SET_SAVE_KEY='unniDefense2.setSave.v1';
+function readSetSave(){try{const v=JSON.parse(localStorage.getItem(SET_SAVE_KEY)||'null');return v&&v.set>=2&&v.set<=3&&v.baseHp>0?v:null;}catch{return null;}}
+function writeSetSave(keep){try{localStorage.setItem(SET_SAVE_KEY,JSON.stringify({set:currentSet,baseHp:keep.baseHp,tokens:keep.tokens,kills:keep.kills||0,qt:keep.qt||0,qr:keep.qr||0,savedAt:Date.now()}));}catch{}}
+function clearSetSave(){try{localStorage.removeItem(SET_SAVE_KEY);}catch{}}
+function syncContinueBtn(){const v=readSetSave(),b=$('continueBtn');if(!b)return;b.classList.toggle('hidden',setupStep!==3||!v);if(v)b.textContent='💾 '+v.set+'세트부터 이어하기 (하트 '+v.baseHp+' · 토큰 '+v.tokens+')';}
+function enterSetPrep(set,keep,sub){
+  currentSet=set;setPathForSet(set);bossType=LEVELS[0];rebuildSprites();resetGame();
+  G.baseHp=keep.baseHp;G.energy=keep.energy||0;G.tokens=keep.tokens;G.kills=keep.kills||0;G.quizTotal=keep.qt||0;G.quizRight=keep.qr||0;
+  G.towers=[];G.enemies=[];G.shots=[];G.queue=waveQueue();G.spawnT=G.queue[0].delay;G.phase='setPrep';
+  G.banner={text:currentSet+'세트 · '+SET_NAMES[currentSet-1],sub,t:0,dur:99999};$('waveText').textContent='Wave 1/4';
+  updateHud();updateTowerBar();syncPlayToggle();writeSetSave(keep);
+}
+function resumeFromSave(v){enterSetPrep(v.set,v,'저장된 '+v.set+'세트 시작부터 다시 해요. 타워를 배치한 뒤 ▶ 시작을 누르세요.');}
 function showResult(win) {
+  if(win)clearSetSave();const save=win?null:readSetSave();
+  $('setRetryBtn').classList.toggle('hidden',!save);if(save)$('setRetryBtn').textContent='💾 '+save.set+'세트부터 다시 하기';
+  $('retryBtn').textContent=save?'1세트부터':'다시 하기';
   G.phase = 'end';syncPlayToggle(); $('inter').classList.add('hidden');
   $('rTitle').textContent = win ? '🏆 3세트 모두 지켰어요!' : '💥 언니랑 엄마랑 만났어요';
   $('rSub').textContent = win ? '우리집을 끝까지 지켜냈어요!' : '우리집을 지키지 못했어요. 타워를 더 알맞게 배치해 다시 도전해요.';
@@ -1878,26 +1916,30 @@ function showResult(win) {
   $('rStats').innerHTML = `<div><b>${G.kills}</b>처치</div><div><b>${G.baseHp}/3</b>우리집 하트</div><div><b>${G.towers.filter(t=>t.type!=='mom').length}</b>설치 타워</div><div><b>${G.quizRight||0}/${G.quizTotal||0}</b>퀴즈 정답</div>`;
   $('result').classList.remove('hidden');
 }
-$('retryBtn').onclick = () => { G.quizTotal=0;G.quizRight=0;currentSet=1;setPathForSet(1);bossType = 'mouth'; rebuildSprites(); resetGame(); };
+$('setRetryBtn').onclick = () => { const v=readSetSave(); if(!v)return; syncGameMusic(); resumeFromSave(v); };
+$('retryBtn').onclick = () => { clearSetSave(); G.quizTotal=0;G.quizRight=0;currentSet=1;setPathForSet(1);bossType = 'mouth'; rebuildSprites(); resetGame(); };
 $('remakeBtn').onclick = () => {
-  $('game').classList.add('hidden'); $('setup').classList.remove('hidden'); document.body.classList.remove('ingame'); running = false;
+  $('game').classList.add('hidden'); $('setup').classList.remove('hidden'); document.body.classList.remove('ingame'); running = false; syncContinueBtn(); fitSetup();
 };
-$('exitBtn').onclick=()=>{running=false;try{window.close();}catch{}setTimeout(()=>{if(!window.closed){document.title='언니 디펜스 · 종료';document.body.innerHTML='<main style="min-height:100vh;display:grid;place-content:center;text-align:center;background:#15131f;color:#f3eee6;font:700 20px system-ui;padding:24px"><div>게임을 종료했습니다.</div><div style="font-size:15px;color:#c9c1e6;margin-top:10px">브라우저가 문서 자동 닫기를 제한하면 이 탭을 닫아 주세요.</div></main>'; }},250);};
+$('exitBtn').onclick=()=>{clearSetSave();running=false;try{window.close();}catch{}setTimeout(()=>{if(!window.closed){document.title='언니 디펜스 · 종료';document.body.innerHTML='<main style="min-height:100vh;display:grid;place-content:center;text-align:center;background:#15131f;color:#f3eee6;font:700 20px system-ui;padding:24px"><div>게임을 종료했습니다.</div><div style="font-size:15px;color:#c9c1e6;margin-top:10px">브라우저가 문서 자동 닫기를 제한하면 이 탭을 닫아 주세요.</div></main>'; }},250);};
 
 /* =========================================================
    시작 / 루프
    ========================================================= */
 let running = false, last = 0;
-$('startBtn').onclick = () => { primeBossFanfare();
+function startGame(save) { primeBossFanfare();
   rebuildSprites();
   $('setup').classList.add('hidden'); $('game').classList.remove('hidden'); document.body.classList.add('ingame');
   if (matchMedia('(pointer:coarse)').matches) {
     try { const full=document.documentElement.requestFullscreen?.(); if(full?.then)full.then(()=>{try{const locked=screen.orientation?.lock?.('landscape');if(locked?.catch)locked.catch(()=>{});}catch{}}).catch(()=>{}); } catch {}
   }
   G.quizTotal=0;G.quizRight=0;  currentSet=1;setPathForSet(1);bossType = 'mouth'; rebuildSprites(); fit(); resetGame();syncPlayToggle();
+  if (save) resumeFromSave(save); else clearSetSave();
   syncGameMusic();
   if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); }
-};
+}
+$('startBtn').onclick = () => startGame(null);
+$('continueBtn').onclick = () => { const v = readSetSave(); if (v) startGame(v); else syncContinueBtn(); };
 function loop(now) {
   if (!running) return;
   const dt = Math.min(.05, (now - last) / 1000); last = now; // 탭 전환 후 순간이동 방지
