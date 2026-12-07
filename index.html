@@ -116,7 +116,6 @@ button{font-family:inherit;cursor:pointer}
 #setupFs{position:absolute;right:14px;top:10px;min-height:30px;padding:4px 10px}
 /* 세트 이어하기 */
 #continueBtn{width:min(100%,360px);margin:0;padding:12px;font-size:17px;background:linear-gradient(#5ad19a,#2f9d6c)}
-.saveNote{font-size:11px;color:#b8f0d4;text-align:center}
 </style>
 </head>
 <body>
@@ -986,6 +985,7 @@ function fit() {
   const vh = viewport?.height || document.documentElement.clientHeight || innerHeight;
   const s = Math.min(vw / W, vh / 600);
   $('stage').style.transform = `translate(-50%,-50%) scale(${s})`;
+  if (G.selectedTowerId) updateUpgradePanel();
   // 실제 픽셀 해상도: 화면 배율에 맞추되 최대 2배까지만 (구형 폰 보호)
   const r = clamp(Math.round(s * (window.devicePixelRatio || 1) * 4) / 4, 1, 2);
   if (r !== RATIO || !bgCanvas || cv.width !== Math.round(W * r)) {
@@ -1043,7 +1043,7 @@ function waveQueue() {
 function resetGame() {
   Object.assign(G, {
     phase: 'mobs', time: 0, baseHp: 3, energy: 0, tokens: BAL.startTokens, placing: null, kills: 0, boss: null, banner: null, phaseT: 0, baseShake: 0,
-    enemies: [], towers: [], fx: [], texts: [], shots: [], queue: waveQueue(), quizOk: false, quizClock: 9, quizCount: 0, bossSkillLock:0, bossesAlive: 0, bossSpawnQueue: [], speechBossId: null, selectedTowerId:null, killTok:0,
+    enemies: [], towers: [], fx: [], texts: [], shots: [], queue: waveQueue(), quizClock: 9, quizCount: 0, bossSkillLock:0, bossesAlive: 0, bossSpawnQueue: [], speechBossId: null, selectedTowerId:null, killTok:0,
     hero: { x: 840, y: 250, tx: 840, ty: 250, cd: 0, focus: null, face: 1, moving: false, marker: 0, slowT: 0, say: null }
   });
   G.spawnT = G.queue[0].delay;
@@ -1057,22 +1057,20 @@ function resetGame() {
 function banner(text, sub, dur) { G.banner = { text, sub, t: 0, dur }; }
 function floatText(x, y, text, color, size = 16, dur = .8) { if (G.texts.length < 60) G.texts.push({ x, y, text, color, size, t: 0, dur }); }
 function ring(x, y, r0, r1, color, dur = .4, w = 3) { G.fx.push({ k: 'ring', x, y, r0, r1, color, t: 0, dur, w }); }
-function playTone(freq=440,duration=.09,type='sine'){ try{ const C=window.AudioContext||window.webkitAudioContext; if(!C)return; const c=playTone.ctx||(playTone.ctx=new C()); if(c.state==='suspended')c.resume(); const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.045,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+duration);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+duration);}catch{} }
 /* ---------- 세트별 배경음악 (CC0 음원, game_audio/CREDITS.md 참고) ----------
    field1 학교 · field2 학원 · field3 독서실 / boss1~3 은 세트가 올라갈수록 빠르게.
    그 세트에서 쓰는 곡만 그때그때 불러온다(처음 로딩 가볍게). */
 const MUSIC_FILES = { field1: 'field1.ogg', field2: 'field2.ogg', field3: 'field3.ogg', boss1: 'boss1.ogg', boss2: 'boss2.mp3', boss3: 'boss3.ogg' };
 let MUSIC_VOL = .45;
-const Music = { key: '', el: null, cache: {}, want: false };
-function musicEl(key) {
-  if (!Music.cache[key]) { const a = new Audio('game_audio/music/' + MUSIC_FILES[key]); a.loop = true; a.preload = 'auto'; Music.cache[key] = a; }
-  return Music.cache[key];
-}
+// 음악은 <audio> 하나로 곡(src)만 바꿔 튼다. 휴대폰(특히 아이폰)은 터치 없이 처음 재생하는 새 오디오를 막기 때문에,
+// 게임 시작 터치 때 한 번 재생된 같은 요소를 계속 써야 보스↔필드 곡 전환에서 끊기지 않는다.
+const Music = { key: '', el: null, want: false, retryAt: 0 };
 function playMusic(key) {
   Music.want = true;
-  if (key !== Music.key) { if (Music.el) Music.el.pause(); Music.key = key; Music.el = musicEl(key); Music.el.currentTime = 0; }
+  if (!Music.el) { Music.el = new Audio(); Music.el.loop = true; Music.el.preload = 'auto'; }
+  if (key !== Music.key) { Music.key = key; Music.el.src = 'game_audio/music/' + MUSIC_FILES[key]; Music.retryAt = 0; }
   Music.el.volume = MUSIC_VOL;
-  if (Music.el.paused) { const p = Music.el.play(); if (p?.catch) p.catch(() => {}); }
+  if (Music.el.paused && performance.now() >= Music.retryAt) { const p = Music.el.play(); if (p?.catch) p.catch(() => { Music.retryAt = performance.now() + 1000; }); }
 }
 function stopMusic() { Music.want = false; if (Music.el && !Music.el.paused) Music.el.pause(); }
 function syncGameMusic() {
@@ -1083,20 +1081,21 @@ function syncGameMusic() {
 /* ---------- 효과음 (Kenney CC0) : Web Audio 버퍼로 미리 읽어 두고 겹쳐 재생 ---------- */
 const SFX_FILES = ['place', 'upgrade', 'correct', 'wrong', 'token', 'pop', 'hit_warrior', 'hit_fairy', 'hit_wizard', 'hit_cat', 'fire', 'ice', 'push', 'base_hit', 'wink', 'nose', 'boss_appear', 'mom', 'taunt'];
 let SFX_VOL = .7;
-const Sfx = { buf: {}, last: {}, loading: false };
-function audioCtx() { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; return playTone.ctx || (playTone.ctx = new C()); }
+const Sfx = { buf: {}, last: {}, loading: false, ctx: null };
+function audioCtx() { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; return Sfx.ctx || (Sfx.ctx = new C()); }
 function loadSfx() {
   const c = audioCtx(); if (!c || Sfx.loading) return; Sfx.loading = true;
+  fetch('game_audio/hyper_ultra_fanfare.wav').then(r => r.arrayBuffer()).then(b => c.decodeAudioData(b)).then(d => { Sfx.buf.fanfare = d; }).catch(() => {});
   for (const n of SFX_FILES) fetch('game_audio/sfx/' + n + '.ogg').then(r => r.arrayBuffer()).then(b => c.decodeAudioData(b)).then(d => { Sfx.buf[n] = d; }).catch(() => {});
 }
 // vol: 기본 1, gap: 같은 소리를 너무 자주 겹쳐 내지 않도록 최소 간격(초)
 function sfx(name, vol = 1, gap = .05) {
-  const c = playTone.ctx, b = Sfx.buf[name]; if (!c || !b || SFX_VOL <= 0) return;
+  const c = Sfx.ctx, b = Sfx.buf[name]; if (!c || !b || SFX_VOL <= 0) return;
   if (c.currentTime - (Sfx.last[name] || -9) < gap) return; Sfx.last[name] = c.currentTime;
   const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; s.playbackRate.value = rand(.94, 1.06); g.gain.value = SFX_VOL * vol;
   s.connect(g); g.connect(c.destination); s.start();
 }
-const bossFanfare=new Audio('game_audio/hyper_ultra_fanfare.wav');bossFanfare.preload='auto';bossFanfare.volume=.75;bossFanfare.load();function primeBossFanfare(){const volume=bossFanfare.volume;bossFanfare.volume=0;try{const p=bossFanfare.play();if(p?.then)p.then(()=>{bossFanfare.pause();bossFanfare.currentTime=0;bossFanfare.volume=volume;}).catch(()=>{bossFanfare.volume=volume;});}catch{bossFanfare.volume=volume;}}function playBossFanfare(){try{bossFanfare.volume=.75;bossFanfare.pause();bossFanfare.currentTime=0;const p=bossFanfare.play();if(p?.catch)p.catch(()=>{});}catch{}}
+function playBossFanfare(){const c=Sfx.ctx,b=Sfx.buf.fanfare;if(!c||!b)return;const src=c.createBufferSource(),g=c.createGain();src.buffer=b;g.gain.value=.75;src.connect(g);g.connect(c.destination);src.start();}
 document.addEventListener('pointerdown',()=>{const c=audioCtx();if(c&&c.state==='suspended')c.resume();loadSfx();if(Music.want&&Music.el&&Music.el.paused){const q=Music.el.play();if(q?.catch)q.catch(()=>{});}});
 
 function burst(x, y, color, n = 10, sp = 140) {
@@ -1145,8 +1144,9 @@ function towerUpgradeCost(nextLevel){return BAL.upCost[nextLevel]??4;}
 function towerInvested(t){let n=1;for(let l=2;l<=(t.level||1);l++)n+=towerUpgradeCost(l);return n;}
 function towerName(type){return TOWER_META[type]?.name||'타워';}
 function upgradeSelectedTower(){const t=G.towers.find(o=>o.id===G.selectedTowerId);if(!t||t.type==='mom')return;const next=(t.level||1)+1;if(next>maxTowerLevel())return;const cost=towerUpgradeCost(next);if(G.tokens<cost)return;G.tokens-=cost;t.level=next;t.anim=.7;ring(t.x,t.y,12,95,'#ffd166',.55,5);burst(t.x,t.y,'#ffd166',15,130);floatText(t.x,t.y-48,'Lv.'+next+' 강화!','#ffd166',18,1);sfx('upgrade',.9,0);G.selectedTowerId=null;updateTowerBar();}
-function placeUpgradePanel(t){const panel=$('upgradePanel'),par=panel.offsetParent;if(!par||!t)return;const r=cv.getBoundingClientRect(),pr=par.getBoundingClientRect(),k=r.width/W;const px=r.left-pr.left+t.x*k,py=r.top-pr.top+t.y*k,pw=panel.offsetWidth||200,ph=panel.offsetHeight||110;let left=px+34*k+8;if(left+pw>pr.width-6)left=px-34*k-8-pw;left=Math.max(6,left);let top=py-ph/2;top=Math.max(r.top-pr.top+4,Math.min(top,r.bottom-pr.top-ph-90));panel.style.left=left+'px';panel.style.top=top+'px';panel.style.right='auto';}
-function updateUpgradePanel(){const panel=$('upgradePanel');if(!panel)return;const t=G.towers?.find(o=>o.id===G.selectedTowerId);if(!t||G.phase==='quiz'||G.phase==='end'){panel.classList.add('hidden');return;}panel.classList.remove('hidden');placeUpgradePanel(t);$('upgradeTitle').textContent=towerName(t.type)+' · Lv.'+(t.level||1);const next=(t.level||1)+1,btn=$('upgradeButton');if(t.type==='mom'){ $('upgradeInfo').textContent='즉시 발동형 특수 타워는 업그레이드 대상이 아닙니다.';btn.textContent='특수 타워';btn.disabled=true;return;}if(next>BAL.maxLv[BAL.maxLv.length-1]){$('upgradeInfo').textContent='최대 단계 · 현재 피해 '+Math.round(towerStats(t).dmg)+' · 사거리·공격 속도 강화 완료';btn.textContent='최대 단계';btn.disabled=true;return;}if(next>maxTowerLevel()){const openSet=BAL.maxLv.findIndex(l=>l>=next)+1;$('upgradeInfo').textContent='세트 '+openSet+'부터 다음 강화가 열립니다. · 현재 피해 '+Math.round(towerStats(t).dmg);btn.textContent='세트 '+openSet+' 해금';btn.disabled=true;return;}const cost=towerUpgradeCost(next),before=Math.round(towerStats(t).dmg),after=Math.round(towerStats({...t,level:next}).dmg);$('upgradeInfo').textContent='Lv.'+next+' 강화 · 피해 '+before+' → '+after+' · 사거리 +'+Math.round(BAL.upRange*100)+'% · 공격 속도 +약 '+Math.round((1/BAL.upCd-1)*100)+'% · 비용 '+cost+'개';btn.textContent='Lv.'+next+' 업그레이드 · '+cost+'개';btn.disabled=G.tokens<cost;}
+function placeUpgradePanel(t){const panel=$('upgradePanel');if(!panel||!t)return;// 무대(#stage 960×600) 좌표로 계산: 화면 확대율과 무관
+const SW=960,SH=600,CY=60,pw=panel.offsetWidth||200,ph=panel.offsetHeight||110,px=t.x,py=CY+t.y;let left=px+42;if(left+pw>SW-6)left=px-42-pw;left=Math.max(6,Math.min(left,SW-pw-6));let top=py-ph/2;top=Math.max(CY+4,Math.min(top,SH-ph-84));panel.style.left=left+'px';panel.style.top=top+'px';panel.style.right='auto';}
+function updateUpgradePanel(){const panel=$('upgradePanel');if(!panel)return;const t=G.towers?.find(o=>o.id===G.selectedTowerId);if(!t||G.phase==='quiz'||G.phase==='end'){panel.classList.add('hidden');return;}panel.classList.remove('hidden');requestAnimationFrame(()=>placeUpgradePanel(t));$('upgradeTitle').textContent=towerName(t.type)+' · Lv.'+(t.level||1);const next=(t.level||1)+1,btn=$('upgradeButton');if(t.type==='mom'){ $('upgradeInfo').textContent='즉시 발동형 특수 타워는 업그레이드 대상이 아닙니다.';btn.textContent='특수 타워';btn.disabled=true;return;}if(next>BAL.maxLv[BAL.maxLv.length-1]){$('upgradeInfo').textContent='최대 단계 · 현재 피해 '+Math.round(towerStats(t).dmg)+' · 사거리·공격 속도 강화 완료';btn.textContent='최대 단계';btn.disabled=true;return;}if(next>maxTowerLevel()){const openSet=BAL.maxLv.findIndex(l=>l>=next)+1;$('upgradeInfo').textContent='세트 '+openSet+'부터 다음 강화가 열립니다. · 현재 피해 '+Math.round(towerStats(t).dmg);btn.textContent='세트 '+openSet+' 해금';btn.disabled=true;return;}const cost=towerUpgradeCost(next),before=Math.round(towerStats(t).dmg),after=Math.round(towerStats({...t,level:next}).dmg);$('upgradeInfo').textContent='Lv.'+next+' 강화 · 피해 '+before+' → '+after+' · 사거리 +'+Math.round(BAL.upRange*100)+'% · 공격 속도 +약 '+Math.round((1/BAL.upCd-1)*100)+'% · 비용 '+cost+'개';btn.textContent='Lv.'+next+' 업그레이드 · '+cost+'개';btn.disabled=G.tokens<cost;}
 
 /* =========================================================
    업데이트
@@ -1239,7 +1239,6 @@ function update(dt) {
   G.fx = G.fx.filter(f => f.t < f.dur);
   G.texts = G.texts.filter(t => t.t < t.dur);
   updateHud();
-  syncGameMusic();
 }
 
 function reachBase(e) {
@@ -1866,7 +1865,7 @@ function answerQuiz(btn, ok, ans) {
   if (!ok) btn.classList.add('bad'); showSelectedSceneImage('quizTaunt',ok?'':tauntImageURL); sfx(ok?'correct':'wrong',1,0);
   $('qFeedback').textContent = ok ? '정답! 🎁 보너스 타워 +1' : `아쉬워요! 정답은 "${ans}"`;
   $('qFeedback').style.color = ok ? '#7ff0ad' : '#ff9c9c';
-  G.quizOk = ok; G.quizTotal=(G.quizTotal||0)+1; if(ok)G.quizRight=(G.quizRight||0)+1; clearTimeout(quizTimeout);
+  G.quizTotal=(G.quizTotal||0)+1; if(ok)G.quizRight=(G.quizRight||0)+1; clearTimeout(quizTimeout);
   setTimeout(() => {
     $('quiz').classList.add('hidden');
     if (ok) { G.tokens++; updateTowerBar(); }
@@ -1919,15 +1918,15 @@ function showResult(win) {
 $('setRetryBtn').onclick = () => { const v=readSetSave(); if(!v)return; syncGameMusic(); resumeFromSave(v); };
 $('retryBtn').onclick = () => { clearSetSave(); G.quizTotal=0;G.quizRight=0;currentSet=1;setPathForSet(1);bossType = 'mouth'; rebuildSprites(); resetGame(); };
 $('remakeBtn').onclick = () => {
-  $('game').classList.add('hidden'); $('setup').classList.remove('hidden'); document.body.classList.remove('ingame'); running = false; syncContinueBtn(); fitSetup();
+  $('game').classList.add('hidden'); $('setup').classList.remove('hidden'); document.body.classList.remove('ingame'); running = false; stopMusic(); syncContinueBtn(); fitSetup();
 };
-$('exitBtn').onclick=()=>{clearSetSave();running=false;try{window.close();}catch{}setTimeout(()=>{if(!window.closed){document.title='언니 디펜스 · 종료';document.body.innerHTML='<main style="min-height:100vh;display:grid;place-content:center;text-align:center;background:#15131f;color:#f3eee6;font:700 20px system-ui;padding:24px"><div>게임을 종료했습니다.</div><div style="font-size:15px;color:#c9c1e6;margin-top:10px">브라우저가 문서 자동 닫기를 제한하면 이 탭을 닫아 주세요.</div></main>'; }},250);};
+$('exitBtn').onclick=()=>{clearSetSave();running=false;stopMusic();try{window.close();}catch{}setTimeout(()=>{if(!window.closed){document.title='언니 디펜스 · 종료';document.body.innerHTML='<main style="min-height:100vh;display:grid;place-content:center;text-align:center;background:#15131f;color:#f3eee6;font:700 20px system-ui;padding:24px"><div>게임을 종료했습니다.</div><div style="font-size:15px;color:#c9c1e6;margin-top:10px">브라우저가 문서 자동 닫기를 제한하면 이 탭을 닫아 주세요.</div></main>'; }},250);};
 
 /* =========================================================
    시작 / 루프
    ========================================================= */
 let running = false, last = 0;
-function startGame(save) { primeBossFanfare();
+function startGame(save) {
   rebuildSprites();
   $('setup').classList.add('hidden'); $('game').classList.remove('hidden'); document.body.classList.add('ingame');
   if (matchMedia('(pointer:coarse)').matches) {
