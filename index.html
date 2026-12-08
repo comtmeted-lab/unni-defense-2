@@ -1016,7 +1016,7 @@ syncFsButtons();
 const HERO = { range: 155, cd: .62, dmg: 6, speed: 155 };
 const TOWER = { stop: { range: 105, cd: 4.6, dmg: 1, cost: 1 }, push: { range: 105, cd: 3.8, dmg: 2, cost: 1 }, arrow: { range: 190, cd: 1.15, dmg: 8, cost: 1 }, fire: { range: 88, cd: 2.0, dmg: 12, cost: 1 }, mom: { range: 76, cd: 9999, dmg: 0, cost: 3 } };
 // 밸런스 표 (2026-12-06 v2 조정): 타워 개수 제한 없음 · 처치 수로 토큰 수급 · 웨이브 클리어 보너스
-const BAL={upDmg:.35,upRange:.1,upCd:.88,maxLv:[1,2,4],upCost:{2:2,3:3,4:4},setBonus:[0,4,8],startTokens:4,killsPerToken:30,waveBonus:1,mobWaveHp:[1,1.25,1.5,1.55],setMobMul:[1,1.55,2.1],setBossMul:[1,1.85,2.8],setFirstBoss:1.5,farSummon:{first:3,base:6,perWave:.5,min:3,count:2,gap:100}}; // setFirstBoss: 2·3세트 첫 보스 체력 보정(세트 시작 웨이브가 너무 쉬워지지 않게)
+const BAL={upDmg:.35,upRange:.1,upCd:.88,maxLv:[1,2,4],upCost:{2:2,3:3,4:4},setBonus:[0,4,8],startTokens:4,killsPerToken:30,waveBonus:1,mobWaveHp:[1,1.25,1.5,1.55],setMobMul:[0.95,1.44,1.83],setBossMul:[0.9,1.69,2.45],setFirstBoss:1.5,farSummon:{first:3,base:6,perWave:.5,min:3,count:2,gap:100}}; // setFirstBoss: 2·3세트 첫 보스 체력 보정(세트 시작 웨이브가 너무 쉬워지지 않게)
 function maxTowerLevel(){return BAL.maxLv[currentSet-1]??1;}
 function towerCount(){return G.towers.filter(t=>t.type!=='mom').length;}
 const TOWER_META={stop:{name:'얼음 타워',icon:'❄️',hint:'적을 잠시 멈춰요'},push:{name:'바람 타워',icon:'💨',hint:'적을 뒤로 밀어요'},arrow:{name:'화살 타워',icon:'🏹',hint:'긴 사거리 · 단일 공격'},fire:{name:'불꽃 타워',icon:'🔥',hint:'짧은 사거리 · 범위 공격'},mom:{name:'엄마 타워',icon:'👩‍👧',hint:'3개 사용 · 적 정리'}};
@@ -1194,7 +1194,7 @@ function update(dt) {
   for (const t of G.towers) {
     if(t.type==='mom')continue;
     t.anim = Math.max(0, t.anim - dt); t.cd -= dt;
-    t.disabled=Math.max(0,(t.disabled||0)-dt);if(t.disabled>0)continue;
+    t.winkGuard=Math.max(0,(t.winkGuard||0)-dt);t.disabled=Math.max(0,(t.disabled||0)-dt);if(t.disabled>0)continue;
     if (t.cd > 0) continue;
     const def = towerStats(t);
     const inR = G.enemies.filter(e => !e.dead && (t.type === 'fire' || t.type === 'stop' || !e.fireOnly) && Math.hypot(e.x - t.x, e.y - t.y) < def.range + e.r * .5);
@@ -1250,7 +1250,7 @@ function reachBase(e) {
 
 function applyBossSkill(type,b,h,wave) {
   const setPower=1+(currentSet-1)*.32;
-  if(type==='eyes'){const radius=190+wave*5;let stopped=0;for(const t of G.towers)if(Math.hypot(t.x-b.x,t.y-b.y)<radius){t.disabled=Math.max(t.disabled||0,(2.1+wave*.22)*setPower);ring(t.x,t.y,6,42,'#9be7ff',.55,4);stopped++;}G.fx.push({k:'ring',x:b.x,y:b.y,r0:radius,r1:radius,color:'#91e9ff',t:0,dur:.65,w:4});floatText(b.x,b.y-108,stopped?'윙크 봉쇄 범위':'윙크!', '#9be7ff',17,.8);sfx('wink',.9,0);}
+  if(type==='eyes'){const radius=190+wave*5;let stopped=0;for(const t of G.towers)if(Math.hypot(t.x-b.x,t.y-b.y)<radius&&!(t.winkGuard>0)){const dur=(2.1+wave*.22)*setPower;t.disabled=Math.max(t.disabled||0,dur);t.winkGuard=dur+5;ring(t.x,t.y,6,42,'#9be7ff',.55,4);stopped++;}G.fx.push({k:'ring',x:b.x,y:b.y,r0:radius,r1:radius,color:'#91e9ff',t:0,dur:.65,w:4});floatText(b.x,b.y-108,stopped?'윙크 봉쇄 범위':'윙크!', '#9be7ff',17,.8);sfx('wink',.9,0);}
   else if(type==='nose'){h.knockDir=h.x<b.x?-1:1;h.knock=(85+wave*13)*setPower;burst(h.x,h.y-30,'#d9e9ff',22,190);sfx('nose',1,0);}
   else{h.stun=Math.max(h.stun||0,(.65+wave*.12)*setPower);h.slowT=Math.max(h.slowT||0,(1+wave*.12)*setPower);for(let i=0;i<12;i++)G.fx.push({k:'kiss',x:h.x+rand(-24,24),y:h.y-35+rand(-18,8),t:0,dur:rand(.45,.85)});sfx('correct',.6,0);}
   ring(h.x,h.y-35,8,75,type==='eyes'?'#9be7ff':type==='nose'?'#d9e9ff':'#a6e77a',.45,4);
