@@ -1004,7 +1004,11 @@ const fsTarget=document.documentElement;
 function fsActive(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
 function fsSupported(){return !!(fsTarget.requestFullscreen||fsTarget.webkitRequestFullscreen);}
 function lockLandscape(){try{const p=screen.orientation?.lock?.('landscape');if(p?.catch)p.catch(()=>{});}catch{}}
-function toggleFullscreen(){try{if(fsActive()){const p=(document.exitFullscreen||document.webkitExitFullscreen).call(document);if(p?.catch)p.catch(()=>{});}else{const p=(fsTarget.requestFullscreen||fsTarget.webkitRequestFullscreen).call(fsTarget);if(p?.then)p.then(lockLandscape).catch(()=>{});}}catch{}}
+let fsUserOff=false; // '화면 복귀' 버튼으로 직접 끈 경우 자동으로 다시 켜지 않음
+function enterFullscreen(){try{const p=(fsTarget.requestFullscreen||fsTarget.webkitRequestFullscreen).call(fsTarget);if(p?.then)p.then(lockLandscape).catch(()=>{});}catch{}}
+function toggleFullscreen(){try{if(fsActive()){fsUserOff=true;const p=(document.exitFullscreen||document.webkitExitFullscreen).call(document);if(p?.catch)p.catch(()=>{});}else{fsUserOff=false;enterFullscreen();}}catch{}}
+// 휴대폰(터치 화면): 아무 곳이나 처음 누를 때 자동 전체화면. 뒤로 가기 등으로 풀리면 다음 터치에 다시 켬. 사진 고르기 버튼은 제외(선택 창이 막히지 않게)
+document.addEventListener('pointerup',e=>{if(!matchMedia('(pointer:coarse)').matches||!fsSupported()||fsActive()||fsUserOff)return;if(e.target.closest?.('input,label,select,textarea,.fsBtn'))return;enterFullscreen();},true);
 function syncFsButtons(){const on=fsActive(),ok=fsSupported();document.querySelectorAll('.fsBtn').forEach(b=>{b.classList.toggle('hidden',!ok);b.textContent=on?'↙ 화면 복귀':'⛶ 전체화면';b.setAttribute('aria-label',on?'전체화면 끄기':'전체화면 켜기');});}
 document.querySelectorAll('.fsBtn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();toggleFullscreen();}));
 ['fullscreenchange','webkitfullscreenchange'].forEach(n=>document.addEventListener(n,()=>{syncFsButtons();setTimeout(refitGame,60);}));
@@ -1304,7 +1308,7 @@ function render() {
   ctx.drawImage(bgCanvas, 0, 0, W, H);
   drawBase();
   drawGroundFx();
-  for (const t of G.towers) drawTower(t);
+  for (const t of towersByDepth()) drawTower(t);
   // y 순서대로 그려서 앞뒤 겹침 자연스럽게
   const list = G.enemies.slice(); list.push(G.hero); list.sort((a, b) => a.y - b.y);
   for (const o of list) o === G.hero ? drawHero(o) : drawEnemy(o);
@@ -1345,6 +1349,9 @@ function drawHeroShot(s) {
   ctx.restore();
 }
 
+// 타워는 아래쪽(y가 큰)일수록 앞에 그림. 누를 때도 보이는 몸통(받침 위로 약 50px)을 기준으로 앞에 있는 타워를 고름
+function towersByDepth(){return G.towers.slice().sort((a,b)=>a.y-b.y);}
+function towerAt(px,py){let front=null,near=null,nearD=1;for(const t of towersByDepth()){const nd=Math.max(Math.abs(px-t.x)/26,Math.abs(py-(t.y-18))/34);if(nd>=1)continue;if(nd<.85)front=t;if(nd<nearD){nearD=nd;near=t;}}return front||near;}
 function towerSpotValid(x, y, exclude=null) {
   return x > 32 && x < W - 32 && y > 62 && y < H - 32 && distToPath(x, y) > 48 &&
     Math.hypot(x - BASE.x, y - BASE.y) > 68 && !G.towers.some(t => t!==exclude && Math.hypot(x - t.x, y - t.y) < 42) &&
@@ -1731,8 +1738,7 @@ cv.addEventListener('pointerdown', e => {
     G.drag = { id: e.pointerId, touch: e.pointerType !== 'mouse', fromBar: false };
     G.pointer = dragPoint(e); return;
   }
-  let towerHit=null,towerDist=28;
-  for(const t of G.towers){const d=Math.hypot(p.x-t.x,p.y-t.y);if(d<towerDist){towerHit=t;towerDist=d;}}
+  const towerHit=towerAt(p.x,p.y);
   if(towerHit){G.selectedTowerId=towerHit.id;updateUpgradePanel();return;}
   G.selectedTowerId=null;updateUpgradePanel();
   // 적을 눌렀는지 (보스 우선)
