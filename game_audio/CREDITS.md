@@ -11,6 +11,10 @@
 | boss1.ogg | 1세트 보스 | 8bit Action Boss Battle (bpm145) | MintoDog | CC0 | OpenGameArt.org |
 | boss2.mp3 | 2세트 보스 | Boss Fight Bounce | Locomule | CC0 (GPL3/CC0 중 CC0 선택) | OpenGameArt.org |
 | boss3.ogg | 3세트 보스 | 8bit Action Boss Battle Climax (bpm185) | MintoDog | CC0 | OpenGameArt.org |
+| field4.ogg | 4세트 웨이브 | Fever Stadium (bpm165) | MintoDog | CC0 | OpenGameArt.org |
+| field5.ogg | 5세트 웨이브 | Blossom Mountain (bpm140) | MintoDog | CC0 | OpenGameArt.org |
+| boss4.ogg | 4세트 보스 | Hard Boss Battle 2 (bpm210) | MintoDog | CC0 | OpenGameArt.org |
+| boss5.ogg | 5세트 보스 | Trance Boss Battle (bpm150) | MintoDog | CC0 | OpenGameArt.org |
 
 ## 효과음 (`sfx/`)
 Kenney (www.kenney.nl) — CC0

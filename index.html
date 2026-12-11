@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>언니 디펜스 - 3세트 플레이</title>
+<title>언니 디펜스 - 5세트 플레이</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -102,7 +102,7 @@ button{font-family:inherit;cursor:pointer}
 #qText.long{font-size:25px;line-height:1.4;max-width:390px;margin:10px auto 16px}.qbtn.ox{font-size:32px}
 #quizTimer{height:7px;background:#3a3456;border-radius:5px;overflow:hidden;margin-top:12px}#quizTimerFill{height:100%;width:100%;background:#ffd166;transform-origin:left;transition:width .1s linear}
 #qFeedback{min-height:26px;margin-top:12px;font-weight:800;font-size:17px}
-#hudActions{display:flex;gap:5px;align-items:center;flex:none}#speedOption,#playToggle{position:static;z-index:6;border:2px solid #ffd166;border-radius:9px;padding:6px 8px;background:rgba(30,26,45,.98);color:#fff;font-weight:800;font-size:12px;white-space:nowrap;min-height:34px}#playToggle{border-color:#6ddc9d}#speedMenu{position:absolute;right:8px;top:58px;z-index:5;background:rgba(30,26,45,.97);border:2px solid #ffd166;border-radius:12px;padding:10px;display:grid;grid-template-columns:repeat(2,1fr);gap:7px;min-width:180px}#speedMenu strong{grid-column:1/-1;text-align:center;color:#ffd166}.speedChoice{border:1px solid #615779;border-radius:8px;background:#1a1729;color:#fff;padding:8px;font-weight:800}.speedChoice.on{background:#6c5ce7;border-color:#ffd166}
+#hudActions{display:flex;gap:5px;align-items:center;flex:none}#speedOption,#musicToggle,#playToggle{position:static;z-index:6;border:2px solid #ffd166;border-radius:9px;padding:6px 8px;background:rgba(30,26,45,.98);color:#fff;font-weight:800;font-size:12px;white-space:nowrap;min-height:34px}#playToggle{border-color:#6ddc9d}#speedMenu{position:absolute;right:8px;top:58px;z-index:5;background:rgba(30,26,45,.97);border:2px solid #ffd166;border-radius:12px;padding:10px;display:grid;grid-template-columns:repeat(2,1fr);gap:7px;min-width:180px}#speedMenu strong{grid-column:1/-1;text-align:center;color:#ffd166}.speedChoice{border:1px solid #615779;border-radius:8px;background:#1a1729;color:#fff;padding:8px;font-weight:800}.speedChoice.on{background:#6c5ce7;border-color:#ffd166}
 #upgradePanel{position:absolute;right:10px;top:60px;z-index:5;width:200px;padding:12px 14px 10px;background:rgba(30,26,45,.97);border:2px solid #ffd166;border-radius:12px;display:flex;flex-direction:column;gap:7px;text-align:left;box-shadow:0 5px 18px #0008}#upgradePanel strong{color:#ffd166;font-size:15px}#upgradeInfo{font-size:12px;line-height:1.4;color:#e6e0ff;padding-right:10px}#upgradeButton{border:1px solid #ffd166;border-radius:8px;background:#6c5ce7;color:#fff;padding:8px;font-weight:800}#upgradeButton:disabled{opacity:.5}#upgradeClose{position:absolute;right:5px;top:3px;border:0;background:transparent;color:#fff;font-size:21px;line-height:1}
 #inter{position:absolute;left:50%;top:62px;bottom:auto;transform:translateX(-50%);background:rgba(30,26,45,.92);border:2px solid #ffd166;border-radius:14px;padding:10px 14px;display:flex;gap:12px;align-items:center;font-weight:700;font-size:14px}
 .stats{display:flex;gap:10px;justify-content:center;margin:10px 0 14px}
@@ -122,9 +122,9 @@ button{font-family:inherit;cursor:pointer}
 
 <!-- ================= 준비 화면 ================= -->
 <div id="setup">
-  <h1>🛡️ 언니 디펜스 <small>사진 합성 · 4웨이브 × 3세트</small></h1>
+  <h1>🛡️ 언니 디펜스 <small>사진 합성 · 4웨이브 × 5세트</small></h1>
   <button class="fsBtn" id="setupFs" type="button" aria-label="전체화면 켜기">⛶ 전체화면</button>
-  <p class="lead">① 보스 얼굴을 고르고 ② 내 캐릭터를 선택한 뒤 ③ 원하면 결과 이미지를 추가하세요.<br>총 3세트, 12웨이브를 진행합니다. 휴대폰은 가로 화면을 권장해요.</p>
+  <p class="lead">① 보스 얼굴을 고르고 ② 내 캐릭터를 선택한 뒤 ③ 원하면 결과 이미지를 추가하세요.<br>총 5세트, 20웨이브를 진행합니다. 휴대폰은 가로 화면을 권장해요.</p>
   <div class="cols">
     <div class="panel" id="setupLeftPanel">
       <div class="tabs">
@@ -183,7 +183,7 @@ button{font-family:inherit;cursor:pointer}
         <div class="pill">남은 적 <span id="leftText">0</span></div>
       </div>
       <div id="bossHud" class="hidden"><span id="bossHudLabel">언니 게이지</span><span id="bossHudCount"></span><div id="bossHudTrack"><div id="bossHudFill"></div></div></div>
-      <div id="hudActions"><button class="fsBtn" type="button" aria-label="전체화면 켜기">⛶ 전체화면</button><button id="speedOption" type="button" aria-label="플레이 속도 옵션 열기">⚙ ×1</button><button id="playToggle" type="button" aria-label="게임 일시정지">Ⅱ 일시정지</button></div>
+      <div id="hudActions"><button class="fsBtn" type="button" aria-label="전체화면 켜기">⛶ 전체화면</button><button id="speedOption" type="button" aria-label="플레이 속도 옵션 열기">⚙ ×1</button><button id="musicToggle" type="button" aria-label="배경음악 끄기">🔊</button><button id="playToggle" type="button" aria-label="게임 일시정지">Ⅱ 일시정지</button></div>
     </div>
     <div id="tokenBadge">토큰 <span id="tokenText">1</span> · 타워 <span id="towerLimitText">0</span></div>
     <div id="towerBar">
@@ -251,11 +251,15 @@ const BOSS_INFO = {
   mouth: { wave: 1, short: '뽀뽀 기절', name: '언니', hp: 560 },
   face: { wave: 4, short: '얼굴 기술', name: '언니', hp: 1350 }
 };
-const SET_NAMES=['학교','학원','독서실'];
+const SET_COUNT=5; // 세트 수
+const START_SET=1, START_TOKENS=135; // 시험용: START_SET을 4로 바꾸면 게임이 4세트부터 시작 (하트 3, 토큰은 3세트를 깨고 온 판의 보통 값). 1이면 보통 게임
+const SET_NAMES=['학교','학원','독서실','체육관','수련회'];
 const MAP_THEMES=[
   {field:'#87c86a',path:'#c48b50',edge:'#e8b879',sign:'#3978b9',accent:'#f5d46b'},
   {field:'#8cae78',path:'#a87351',edge:'#d7aa73',sign:'#d55447',accent:'#f6dc78'},
-  {field:'#82956d',path:'#98704e',edge:'#c99b69',sign:'#4c5686',accent:'#e8d39b'}
+  {field:'#82956d',path:'#98704e',edge:'#c99b69',sign:'#4c5686',accent:'#e8d39b'},
+  {field:'#93b874',path:'#b8684a',edge:'#e39a76',sign:'#2f8a63',accent:'#ffffff'}, // 4세트 체육관 (임시 색)
+  {field:'#6f9a5a',path:'#8a6a48',edge:'#b89466',sign:'#7a4fa0',accent:'#ffd27a'}  // 5세트 수련회 (임시 색)
 ];
 // 사진을 올렸을 때 처음 잘라낼 얼굴 영역 (정면 셀카 기준, 입은 setCrop 이 맞춤)
 const PHOTO_BOXES = { mouth: { x: .32, y: .65, w: .36, h: .14 }, face: { x: .18, y: .10, w: .64, h: .82 } };
@@ -680,6 +684,14 @@ function makeMob(body, dark, variant = 'normal') {
     for (const [x, y, r] of [[13, 40, 6], [51, 40, 6]]) { circ(g, x, y, r); g.fill(); g.stroke(); }
     g.strokeStyle = '#d1d5d6'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(40, 44); g.lineTo(44, 49); g.lineTo(41, 53); g.stroke(); g.strokeStyle = INK;
   }
+  if (variant === 'split') { // 분열 몹: 몸 가운데 금 + 양쪽 작은 혹
+    g.strokeStyle = shade(dark, -.2); g.lineWidth = 2.4; g.beginPath(); g.moveTo(32, 18); g.lineTo(29, 24); g.lineTo(34, 29); g.lineTo(30, 35); g.stroke();
+    g.strokeStyle = INK; g.fillStyle = shade(body, .2); g.lineWidth = 2; for (const s of [-1, 1]) { circ(g, 32 + s * 19, 22, 5); g.fill(); g.stroke(); }
+  }
+  if (variant === 'heal') { // 치유 몹: 머리에 초록 십자 배지
+    g.fillStyle = '#fff'; g.lineWidth = 2.2; circ(g, 32, 12, 9); g.fill(); g.stroke();
+    g.fillStyle = '#2fbf5b'; g.fillRect(29.5, 6, 5, 12); g.fillRect(26, 9.5, 12, 5);
+  }
   // 눈
   for (const ex of [24, 40]) {
     g.fillStyle = '#fff'; g.lineWidth = 2; ell(g, ex, 33, 6.5, 7.5); g.fill(); g.stroke();
@@ -687,7 +699,7 @@ function makeMob(body, dark, variant = 'normal') {
     g.fillStyle = '#fff'; circ(g, ex + 2.4, 32.6, 1.5); g.fill();
   }
   // 눈썹 (빠른 몹·돌 몹은 화난 표정)
-  if (variant !== 'normal') {
+  if (variant !== 'normal' && variant !== 'heal') {
     g.lineWidth = 2.6; g.beginPath(); g.moveTo(17, 23); g.lineTo(28, 27); g.moveTo(47, 23); g.lineTo(36, 27); g.stroke();
   }
   // 입과 송곳니
@@ -697,7 +709,8 @@ function makeMob(body, dark, variant = 'normal') {
   g.fillStyle = 'rgba(255,110,140,.45)'; ell(g, 16, 41, 3.6, 2.2); g.fill(); ell(g, 48, 41, 3.6, 2.2); g.fill();
   return c;
 }
-const MOB_SPR = { mob: makeMob('#4caf50', '#1f6b2a'), fast: makeMob('#9b59d0', '#5b2a85', 'fast'), ember: makeMob('#f16a2f', '#8f281b', 'ember'), stone: makeMob('#87919a', '#424b53', 'stone') };
+const MOB_SPR = { mob: makeMob('#4caf50', '#1f6b2a'), fast: makeMob('#9b59d0', '#5b2a85', 'fast'), ember: makeMob('#f16a2f', '#8f281b', 'ember'), stone: makeMob('#87919a', '#424b53', 'stone'), split: makeMob('#3fbfae', '#1d6f66', 'split'), heal: makeMob('#f39cc3', '#a24d74', 'heal') };
+MOB_SPR.mini = MOB_SPR.split; // 분열 몹이 갈라진 작은 몹 (같은 그림을 작게)
 
 /* =========================================================
    준비 화면: 편집기
@@ -863,6 +876,8 @@ const PATHS = [
   [[-40,330],[260,330],[260,130],[460,130],[460,300],[640,300],[640,140],[780,140],[780,340],[880,340]], // 1세트: 지그재그
   [[-40,420],[300,420],[300,150],[620,150],[620,340],[880,340]], // 2세트: 긴 직선의 큰 S자
   [[-40,95],[150,95],[150,200],[380,200],[380,300],[600,300],[600,200],[760,200],[760,340],[880,340]], // 3세트: 위 입구
+  [[-40,110],[120,110],[120,410],[290,410],[290,110],[460,110],[460,410],[620,410],[620,110],[780,110],[780,340],[880,340]], // 4세트 체육관: 위아래 다섯 번 지그재그 (길이 약 2350, 3세트 1365)
+  [[-40,95],[840,95],[840,255],[120,255],[120,415],[760,415],[760,340],[880,340]], // 5세트 수련회: 가로로 세 번 왕복 (길이 약 2755)
 ];
 const SET3_SECOND_PATH=[[-40,415],[150,415],[150,300],[380,300],[600,300],[600,200],[760,200],[760,340],[880,340]]; // 3세트: 아래 입구 → 가운데서 합류
 let PATH = PATHS[0], SEG = [], PATH_LEN = 0, ROUTES=[];
@@ -1020,15 +1035,16 @@ syncFsButtons();
 const HERO = { range: 155, cd: .62, dmg: 6, speed: 155 };
 const TOWER = { stop: { range: 105, cd: 4.6, dmg: 1, cost: 1 }, push: { range: 105, cd: 3.8, dmg: 2, cost: 1 }, arrow: { range: 190, cd: 1.15, dmg: 8, cost: 1 }, fire: { range: 88, cd: 2.0, dmg: 12, cost: 1 }, mom: { range: 76, cd: 9999, dmg: 0, cost: 3 } };
 // 밸런스 표 (2026-12-06 v2 조정): 타워 개수 제한 없음 · 처치 수로 토큰 수급 · 웨이브 클리어 보너스
-const BAL={upDmg:.35,upRange:.1,upCd:.88,maxLv:[1,2,4],upCost:{2:2,3:3,4:4},setBonus:[0,4,8],startTokens:4,killsPerToken:30,waveBonus:1,mobWaveHp:[1,1.25,1.5,1.55],setMobMul:[0.95,1.44,1.83],setBossMul:[0.9,1.69,2.45],setFirstBoss:1.5,farSummon:{first:3,base:6,perWave:.5,min:3,count:2,gap:100}}; // setFirstBoss: 2·3세트 첫 보스 체력 보정(세트 시작 웨이브가 너무 쉬워지지 않게)
+const BAL={upDmg:.35,upRange:.1,upCd:.88,maxLv:[1,2,4,4,4],startLv:[1,1,2,2,2],arrowPierce:{fromLv:3,extra:2,mul:.6,len:140,width:14},bossJump:{count:[0,0,0,1,2],first:5,gap:7,warn:.7,dur:.8,height:90,radius:200,minGain:300,maxGain:500,ratio:2,endGap:150},upCost:{2:2,3:3,4:4},setBonus:[0,4,8,8,8],startTokens:4,killsPerToken:30,waveBonus:1,mobWaveHp:[1,1.25,1.5,1.55],setMobMul:[0.95,1.44,1.4,2.65,3.3],setBossMul:[0.9,1.69,1.9,3.85,5.2],setFirstBoss:1.5,farSummon:{first:3,base:6,perWave:.5,min:3,count:2,gap:100}}; // setFirstBoss: 2·3세트 첫 보스 체력 보정(세트 시작 웨이브가 너무 쉬워지지 않게)
 function maxTowerLevel(){return BAL.maxLv[currentSet-1]??1;}
 function towerCount(){return G.towers.filter(t=>t.type!=='mom').length;}
 const TOWER_META={stop:{name:'얼음 타워',icon:'❄️',hint:'적을 잠시 멈춰요'},push:{name:'바람 타워',icon:'💨',hint:'적을 뒤로 밀어요'},arrow:{name:'화살 타워',icon:'🏹',hint:'긴 사거리 · 단일 공격'},fire:{name:'불꽃 타워',icon:'🔥',hint:'짧은 사거리 · 범위 공격'},mom:{name:'엄마 타워',icon:'👩‍👧',hint:'3개 사용 · 적 정리'}};
 const RANGE_STYLE={stop:{fill:'rgba(115,220,255,.07)',stroke:'rgba(115,220,255,.7)',color:'#73dcff'},push:{fill:'rgba(255,165,85,.07)',stroke:'rgba(255,165,85,.72)',color:'#ffa555'},arrow:{fill:'rgba(255,220,70,.06)',stroke:'rgba(255,220,70,.76)',color:'#ffdc46'},fire:{fill:'rgba(255,80,55,.07)',stroke:'rgba(255,80,55,.78)',color:'#ff5037'},mom:{fill:'rgba(245,110,175,.07)',stroke:'rgba(245,110,175,.72)',color:'#f56eaf'}};
-const ENEMY = { mob: { hp: 44, speed: 38, r: 18 }, fast: { hp: 28, speed: 66, r: 15 }, ember: { hp: 55, speed: 43, r: 18, fireOnly: true }, stone: { hp: 110, speed: 27, r: 22, immuneControl: true } };
+const ENEMY = { mob: { hp: 44, speed: 38, r: 18 }, fast: { hp: 28, speed: 66, r: 15 }, ember: { hp: 55, speed: 43, r: 18, fireOnly: true }, stone: { hp: 110, speed: 27, r: 22, immuneControl: true }, split: { hp: 80, speed: 34, r: 21, splitInto: 2 }, mini: { hp: 22, speed: 60, r: 12 }, heal: { hp: 60, speed: 35, r: 19, healEvery: 2.6, healRange: 95, healPct: .15 } }; // split·mini: 4세트부터, heal: 5세트부터
 const BOSS_LINES = ['언니 왔다!', '내 얼굴 어때?', '메롱~ 잡아봐!', '방망이 맛 좀 볼래?', '오늘은 못 지나가!', '내가 더 세거든?', '깜짝 놀랐지?', '우리 부하들아, 나와!', '이 정도로 끝날 줄 알았어?', '이번엔 제대로 간다!', '여기까지 온 건 칭찬해줄게!', '얼굴 기술 받아라!'];
 const BOSS_SUMMON_LINE = '나와라 졸개들!';
 const BOSS_FAR_LINE = '안 오면 친구들 더 부른다~!';
+const BOSS_JUMP_LINE = '훌쩍 건너간다~!';
 const G = { fx: [], texts: [], enemies: [], towers: [], shots: [] };
 let uid = 0;
 
@@ -1040,6 +1056,8 @@ function waveQueue() {
     let kind = i % Math.max(3, 7 - wave - (currentSet - 1)) === 0 ? 'fast' : 'mob';
     if ((wave >= 3 || currentSet >= 2 && wave >= 2) && i % 9 === 7) kind = 'ember';
     if (wave >= 4 && i % 8 === 5) kind = 'stone'; // 돌 몹은 모든 세트에서 W4부터
+    if (currentSet >= 4 && kind === 'mob' && i % 6 === 2) kind = 'split'; // 분열 몹은 4세트부터
+    if (currentSet >= 5 && kind === 'mob' && i % 7 === 4) kind = 'heal'; // 치유 몹은 5세트부터
     q.push({ kind, delay: i === 0 ? 2.2 : .85, route:currentSet===3?i%2:0 });
   }
   return q;
@@ -1064,7 +1082,7 @@ function ring(x, y, r0, r1, color, dur = .4, w = 3) { G.fx.push({ k: 'ring', x, 
 /* ---------- 세트별 배경음악 (CC0 음원, game_audio/CREDITS.md 참고) ----------
    field1 학교 · field2 학원 · field3 독서실 / boss1~3 은 세트가 올라갈수록 빠르게.
    그 세트에서 쓰는 곡만 그때그때 불러온다(처음 로딩 가볍게). */
-const MUSIC_FILES = { field1: 'field1.ogg', field2: 'field2.ogg', field3: 'field3.ogg', boss1: 'boss1.ogg', boss2: 'boss2.mp3', boss3: 'boss3.ogg' };
+const MUSIC_FILES = { field1: 'field1.ogg', field2: 'field2.ogg', field3: 'field3.ogg', boss1: 'boss1.ogg', boss2: 'boss2.mp3', boss3: 'boss3.ogg', field4: 'field4.ogg', boss4: 'boss4.ogg', field5: 'field5.ogg', boss5: 'boss5.ogg' };
 let MUSIC_VOL = .45;
 // 음악은 <audio> 하나로 곡(src)만 바꿔 튼다. 휴대폰(특히 아이폰)은 터치 없이 처음 재생하는 새 오디오를 막기 때문에,
 // 게임 시작 터치 때 한 번 재생된 같은 요소를 계속 써야 보스↔필드 곡 전환에서 끊기지 않는다.
@@ -1077,10 +1095,14 @@ function playMusic(key) {
   if (Music.el.paused && performance.now() >= Music.retryAt) { const p = Music.el.play(); if (p?.catch) p.catch(() => { Music.retryAt = performance.now() + 1000; }); }
 }
 function stopMusic() { Music.want = false; if (Music.el && !Music.el.paused) Music.el.pause(); }
+// 배경음악 끄기/켜기 (효과음은 그대로). 끈 상태는 기기에 기억
+let musicOff = false; try { musicOff = localStorage.getItem('unniDefense2.musicOff') === '1'; } catch {}
+function syncMusicBtn() { const b = document.getElementById('musicToggle'); if (!b) return; b.textContent = musicOff ? '🔇' : '🔊'; b.setAttribute('aria-label', musicOff ? '배경음악 켜기' : '배경음악 끄기'); b.classList.toggle('off', musicOff); }
+function toggleMusic() { musicOff = !musicOff; try { localStorage.setItem('unniDefense2.musicOff', musicOff ? '1' : '0'); } catch {} syncMusicBtn(); if (musicOff) stopMusic(); else if (running) syncGameMusic(); }
 function syncGameMusic() {
-  if (G.phase === 'paused') { stopMusic(); return; }
+  if (G.phase === 'paused' || musicOff) { stopMusic(); return; }
   const boss = G.phase === 'bossIntro' || G.phase === 'boss';
-  playMusic((boss ? 'boss' : 'field') + clamp(currentSet, 1, 3));
+  playMusic((boss ? 'boss' : 'field') + clamp(currentSet, 1, SET_COUNT));
 }
 /* ---------- 효과음 (Kenney CC0) : Web Audio 버퍼로 미리 읽어 두고 겹쳐 재생 ---------- */
 const SFX_FILES = ['place', 'upgrade', 'correct', 'wrong', 'token', 'pop', 'hit_warrior', 'hit_fairy', 'hit_wizard', 'hit_cat', 'fire', 'ice', 'push', 'base_hit', 'wink', 'nose', 'boss_appear', 'mom', 'taunt'];
@@ -1119,6 +1141,13 @@ function spawnBoss(index = 0, route = index % Math.max(1,ROUTES.length)) {
   G.enemies.push(b); G.bossesAlive = (G.bossesAlive||0)+1; G.boss = b;if(b.say)G.speechBossId=b.id;
 }
 
+// 치유 몹: 일정 시간마다 주변 몹(보스 제외) 체력을 채움. 다친 몹이 없으면 조금 뒤 다시 확인
+function healerAI(e, dt) {
+  const d = ENEMY.heal; e.healT = (e.healT ?? 1.2) - dt; if (e.healT > 0) return;
+  let n = 0;
+  for (const o of G.enemies) { if (o === e || o.dead || o.kind === 'boss' || o.hp >= o.maxHp || Math.hypot(o.x - e.x, o.y - e.y) > d.healRange) continue; const add = Math.round(o.maxHp * d.healPct); o.hp = Math.min(o.maxHp, o.hp + add); floatText(o.x, o.y - o.r - 8, '+' + add, '#5be37f', 13, .6); n++; }
+  e.healT = n ? d.healEvery : .5; if (n) ring(e.x, e.y, 8, d.healRange, '#5be37f', .5, 3);
+}
 function damage(e, amt, color = '#fff', source = 'normal') {
   if (e.dead || (e.fireOnly && source !== 'fire')) return;
   e.hp -= amt; e.hitT = .12;
@@ -1133,7 +1162,9 @@ function kill(e) {
     G.bossesAlive=Math.max(0,(G.bossesAlive||1)-1);G.boss=G.enemies.find(o=>!o.dead&&o.kind==='boss'&&o!==e)||null;
     if(G.bossesAlive>0||G.bossSpawnQueue.length){banner('보스 처치!','남은 보스 '+(G.bossesAlive+G.bossSpawnQueue.length)+'마리',1.3);}
     else {G.hero.say={text:SET_NAMES[currentSet-1]+'로 돌아가자!',t:0,dur:3.4};G.enemies.forEach(o=>{if(!o.dead&&o.kind!=='boss'){o.dead=true;burst(o.x,o.y,'#ddd',8);}});G.queue=[];G.phase='bossDown';G.phaseT=1.6;banner('보스 처치!',BOSS_INFO[bossType].name+' 을(를) 물리쳤다',1.6);}
-  } else {burst(e.x,e.y,e.kind==='fast'?'#c38bf0':e.kind==='ember'?'#ff7b36':e.kind==='stone'?'#b9c0c4':'#7ee08a',10);addEnergy(1.5);if(++G.killTok>=BAL.killsPerToken){G.killTok=0;G.tokens++;sfx('token',.8,0);floatText(e.x,e.y-34,'+1 토큰','#ffd166',17,1.1);updateTowerBar();}}
+  } else {burst(e.x,e.y,e.kind==='fast'?'#c38bf0':e.kind==='ember'?'#ff7b36':e.kind==='stone'?'#b9c0c4':e.kind==='split'||e.kind==='mini'?'#7ff0df':e.kind==='heal'?'#ffb3d6':'#7ee08a',10);
+    const sp=ENEMY[e.kind]?.splitInto||0;for(let k=0;k<sp;k++){spawn('mini',Math.max(0,e.dist+(k?-14:10)),e.route||0);const m=G.enemies[G.enemies.length-1];m.push=0;m.frozen=0;}if(sp)ring(e.x,e.y,6,36,'#7ff0df',.6,3);
+   addEnergy(1.5);if(++G.killTok>=BAL.killsPerToken){G.killTok=0;G.tokens++;sfx('token',.8,0);floatText(e.x,e.y-34,'+1 토큰','#ffd166',17,1.1);updateTowerBar();}}
 }
 
 function addEnergy(v) {
@@ -1145,6 +1176,9 @@ function addEnergy(v) {
 }
 function towerStats(t){const d=TOWER[t.type],lv=Math.max(1,t.level||1),steps=lv-1;return{...d,range:d.range*(1+BAL.upRange*steps),cd:d.cd*Math.pow(BAL.upCd,steps),dmg:d.dmg*(1+BAL.upDmg*steps),freeze:1.4+.3*steps,bossFreeze:.25+.08*steps,push:75+15*steps,bossPush:12+4*steps};}
 function towerUpgradeCost(nextLevel){return BAL.upCost[nextLevel]??4;}
+// 3세트부터는 타워를 놓으면 바로 Lv2 (값 = Lv1 값 + 강화 비용)
+function startTowerLevel(){return BAL.startLv?.[currentSet-1]??1;}
+function towerPlaceCost(type){if(type==='mom')return TOWER.mom.cost;let c=TOWER[type]?.cost||1;for(let l=2;l<=startTowerLevel();l++)c+=towerUpgradeCost(l);return c;}
 function towerInvested(t){let n=1;for(let l=2;l<=(t.level||1);l++)n+=towerUpgradeCost(l);return n;}
 function towerName(type){return TOWER_META[type]?.name||'타워';}
 function upgradeSelectedTower(){const t=G.towers.find(o=>o.id===G.selectedTowerId);if(!t||t.type==='mom')return;const next=(t.level||1)+1;if(next>maxTowerLevel())return;const cost=towerUpgradeCost(next);if(G.tokens<cost)return;G.tokens-=cost;t.level=next;t.anim=.7;ring(t.x,t.y,12,95,'#ffd166',.55,5);burst(t.x,t.y,'#ffd166',15,130);floatText(t.x,t.y-48,'Lv.'+next+' 강화!','#ffd166',18,1);sfx('upgrade',.9,0);G.selectedTowerId=null;updateTowerBar();}
@@ -1176,8 +1210,8 @@ function update(dt) {
   if (G.phase === 'mobs' && !G.queue.length && !G.enemies.length) {
     G.phase = 'bossIntro'; G.phaseT = 2.4; sfx('boss_appear',1,0); banner('⚠ 언니 출현', '', 2.4);
   } else if (G.phase === 'bossIntro' && (G.phaseT -= dt) <= 0) {
-    const wave=BOSS_INFO[bossType].wave, count=currentSet===1?1:currentSet; G.bossesAlive=0;G.bossSpawnQueue=[];spawnBoss(0,0);for(let i=1;i<count;i++)G.bossSpawnQueue.push({index:i,route:i%Math.max(1,ROUTES.length),delay:currentSet===3?7+(i-1)*7:18+i*5});
-    G.phase='boss';const supportCount=3+wave+(currentSet-1);G.queue=Array.from({length:supportCount},(_,i)=>{let kind=i%3===1?'fast':'mob';if(wave>=3&&i%5===3)kind='ember';if(wave>=4&&i%4===2)kind='stone';return{kind,delay:1.35,route:currentSet===3?i%2:0};});G.spawnT=1.35;
+    const wave=BOSS_INFO[bossType].wave, count=Math.min(currentSet,3)/* 보스는 최대 3명 */; G.bossesAlive=0;G.bossSpawnQueue=[];spawnBoss(0,0);for(let i=1;i<count;i++)G.bossSpawnQueue.push({index:i,route:i%Math.max(1,ROUTES.length),delay:currentSet===3?7+(i-1)*7:18+i*5});
+    G.phase='boss';const supportCount=3+wave+(currentSet-1);G.queue=Array.from({length:supportCount},(_,i)=>{let kind=i%3===1?'fast':'mob';if(wave>=3&&i%5===3)kind='ember';if(wave>=4&&i%4===2)kind='stone';if(currentSet>=4&&kind==='mob'&&i%4===0)kind='split';if(currentSet>=5&&kind==='mob'&&i%5===4)kind='heal';return{kind,delay:1.35,route:currentSet===3?i%2:0};});G.spawnT=1.35;
   } else if (G.phase === 'bossDown' && (G.phaseT -= dt) <= 0) {
     showQuiz();
   }
@@ -1190,7 +1224,7 @@ function update(dt) {
     e.dist = Math.max(0, e.dist); e.hitT = Math.max(0, e.hitT - dt);
     const p = posAt(e.dist,e.route||0); e.x = p.x; e.y = p.y;
     if (e.dist >= (ROUTES[e.route||0]?.length||PATH_LEN)) reachBase(e);
-    if (e.kind === 'boss') bossAI(e, dt);
+    if (e.kind === 'boss') { if (!bossJumpAI(e, dt)) bossAI(e, dt); } else if (e.kind === 'heal') healerAI(e, dt);
   }
   // 주인공
   heroUpdate(dt);
@@ -1208,7 +1242,13 @@ function update(dt) {
       ring(t.x, t.y, 10, def.range, '#9be7ff', .55, 4); sfx('ice',.35,.25);
       for (const e of inR) { if (!e.immuneControl) e.frozen = Math.max(e.frozen, e.kind === 'boss' ? def.bossFreeze : def.freeze); damage(e, e.kind === 'boss' ? def.dmg*.35 : def.dmg, '#9be7ff'); }
     } else if (t.type === 'arrow') {
-      const e=inR.reduce((a,b)=>a.dist>b.dist?a:b); damage(e,def.dmg,'#ffe066'); sfx('hit_warrior',.22,.12); G.fx.push({k:'beam',x1:t.x,y1:t.y,x2:e.x,y2:e.y,color:'#ffe066',t:0,dur:.2});
+      const e=inR.reduce((a,b)=>a.dist>b.dist?a:b); damage(e,def.dmg,'#ffe066'); sfx('hit_warrior',.22,.12);
+      // 관통: Lv3부터 맞힌 적 뒤쪽 화살 줄 위의 적을 더 맞힘 (BAL.arrowPierce)
+      const P=BAL.arrowPierce;let bx=e.x,by=e.y;
+      if((t.level||1)>=P.fromLv){const L=Math.hypot(e.x-t.x,e.y-t.y)||1,ux=(e.x-t.x)/L,uy=(e.y-t.y)/L;bx=e.x+ux*P.len;by=e.y+uy*P.len;
+        const hits=G.enemies.filter(o=>o!==e&&!o.dead&&!o.fireOnly).map(o=>{const rx=o.x-e.x,ry=o.y-e.y;return{o,a:rx*ux+ry*uy,side:Math.abs(rx*uy-ry*ux)};}).filter(h=>h.a>0&&h.a<=P.len&&h.side<P.width+h.o.r*.5).sort((p,q)=>p.a-q.a).slice(0,P.extra);
+        for(const h of hits){damage(h.o,def.dmg*P.mul,'#ffe066');burst(h.o.x,h.o.y,'#ffe066',5,80);}}
+      G.fx.push({k:'beam',x1:t.x,y1:t.y,x2:bx,y2:by,color:'#ffe066',t:0,dur:.2});
     } else if (t.type === 'fire') {
       const splash=70;
       const e=inR.reduce((best,candidate)=>{
@@ -1258,6 +1298,22 @@ function applyBossSkill(type,b,h,wave) {
   else if(type==='nose'){h.knockDir=h.x<b.x?-1:1;h.knock=(85+wave*13)*setPower;burst(h.x,h.y-30,'#d9e9ff',22,190);sfx('nose',1,0);}
   else{h.stun=Math.max(h.stun||0,(.65+wave*.12)*setPower);h.slowT=Math.max(h.slowT||0,(1+wave*.12)*setPower);for(let i=0;i<12;i++)G.fx.push({k:'kiss',x:h.x+rand(-24,24),y:h.y-35+rand(-18,8),t:0,dur:rand(.45,.85)});sfx('correct',.6,0);}
   ring(h.x,h.y-35,8,75,type==='eyes'?'#9be7ff':type==='nose'?'#d9e9ff':'#a6e77a',.45,4);
+}
+// 4·5세트 보스 신기술: 출현 뒤 정해진 횟수만큼 가까운 옆 길(길을 따라가면 훨씬 먼 곳)로 훌쩍 뛰어넘음 (BAL.bossJump).
+// 준비(warn) 동안 멈춰서 착지 지점을 보여 주고, 공중(dur)에서는 다른 기술을 쓰지 않음. 공중이면 true
+function bossJumpAI(b,dt){
+  const J=BAL.bossJump,max=J?.count[currentSet-1]||0;
+  if(b.jump){const j=b.jump;j.t+=dt;b.dist=j.from;
+    if(j.t<J.warn)return false;
+    const k=Math.min(1,(j.t-J.warn)/J.dur);b.x=j.x0+(j.x1-j.x0)*k;b.y=j.y0+(j.y1-j.y0)*k;b.lift=Math.sin(Math.PI*k)*J.height;
+    if(k>=1){b.dist=j.to;b.jump=null;b.lift=0;b.jumps=(b.jumps||0)+1;b.jumpT=J.gap;ring(b.x,b.y,12,90,'#ffd166',.5,5);burst(b.x,b.y,'#e8c39a',18,180);sfx('nose',.8,0);}
+    return true;}
+  if((b.jumps||0)>=max)return false;
+  b.jumpT=(b.jumpT??J.first)-dt;if(b.jumpT>0)return false;
+  const r=b.route||0,rd=ROUTES[r]||ROUTES[0];let best=-1;
+  for(let d=b.dist+J.minGain;d<rd.length-J.endGap&&d<=b.dist+J.maxGain;d+=10){const p=posAt(d,r),dd=Math.hypot(p.x-b.x,p.y-b.y);if(dd<=J.radius&&d-b.dist>=J.ratio*dd)best=d;} /* 길을 따라가면 직선거리의 ratio배 이상 돌아가는 곳(옆 길)만 */
+  if(best<0){b.jumpT=.5;return false;}
+  const p=posAt(best,r);b.jump={from:b.dist,to:best,t:0,x0:b.x,y0:b.y,x1:p.x,y1:p.y};b.say={text:BOSS_JUMP_LINE,t:0};G.speechBossId=b.id;return false;
 }
 function bossAI(b,dt){
   b.summonT-=dt;b.talkT-=dt;b.attackT-=dt;if(b.say&&(b.say.t+=dt)>2)b.say=null;if(b.talkT<=0){b.talkT=rand(5.5,8);b.say={text:BOSS_LINES[Math.floor(Math.random()*BOSS_LINES.length)],t:0};G.speechBossId=b.id;}
@@ -1364,7 +1420,7 @@ function drawPlacementPreview() {
   const rg=RANGE_STYLE[G.placing];drawRangeArea(x,y,TOWER[G.placing].range,rg.color,!ok);
   ctx.save();ctx.setLineDash([10,7]);ctx.strokeStyle=ok?rg.color:'#ff5e5e';ctx.lineWidth=3;ctx.shadowColor=ok?rg.color:'#ff4242';ctx.shadowBlur=12;circ(ctx,x,y,TOWER[G.placing].range);ctx.stroke();ctx.setLineDash([]);ctx.shadowBlur=0;ctx.restore();
   // 설치 전 그림자: 반투명 타워 (못 놓는 자리는 빨간 X)
-  drawTower({ id: -1, type: G.placing, x, y, level: 1, anim: 0, ghost: ok ? .55 : .3 });
+  drawTower({ id: -1, type: G.placing, x, y, level: startTowerLevel(), anim: 0, ghost: ok ? .55 : .3 });
   if (!ok) { ctx.save(); ctx.strokeStyle = '#ff5e5e'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - 12, y - 30); ctx.lineTo(x + 12, y - 6); ctx.moveTo(x + 12, y - 30); ctx.lineTo(x - 12, y - 6); ctx.stroke(); ctx.restore(); }
 }
 function drawBase() {
@@ -1504,6 +1560,8 @@ function drawTower(t) {
   ctx.textAlign = 'left'; ctx.restore();
 }
 function drawMobAffinity(e,topY){
+  if(e.kind==='split'){const x=e.x-46,y=topY-18,w=92;ctx.fillStyle='rgba(16,48,45,.95)';rrect(ctx,x,y,w,15,5);ctx.fill();ctx.strokeStyle='#7ff0df';ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle='#fff';ctx.font='900 9px sans-serif';ctx.textAlign='center';ctx.fillText('💥 쓰러지면 둘로',e.x,y+11);ctx.textAlign='left';return;}
+  if(e.kind==='heal'){const x=e.x-46,y=topY-18,w=92;ctx.fillStyle='rgba(20,60,32,.95)';rrect(ctx,x,y,w,15,5);ctx.fill();ctx.strokeStyle='#5be37f';ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle='#fff';ctx.font='900 9px sans-serif';ctx.textAlign='center';ctx.fillText('💚 주변 몹 회복',e.x,y+11);ctx.textAlign='left';return;}
   if(e.kind==='ember'){const x=e.x-51,y=topY-20,w=102;ctx.fillStyle='rgba(75,25,20,.95)';rrect(ctx,x,y,w,16,5);ctx.fill();ctx.strokeStyle=RANGE_STYLE.fire.stroke;ctx.lineWidth=1.7;ctx.stroke();ctx.fillStyle='#fff';ctx.font='900 9px sans-serif';ctx.textAlign='center';ctx.fillText(TOWER_META.fire.icon+' 불꽃·주인공만 피해',e.x,y+11);ctx.textAlign='left';}
   else if(e.kind==='stone'){const y=topY-19,items=[{x:e.x-75,w:72,type:'stop'},{x:e.x+3,w:82,type:'push'}];for(const item of items){const meta=TOWER_META[item.type],style=RANGE_STYLE[item.type];ctx.fillStyle='rgba(20,16,35,.95)';rrect(ctx,item.x,y,item.w,16,4);ctx.fill();ctx.strokeStyle=style.stroke;ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle=style.stroke;ctx.font='900 8px sans-serif';ctx.textAlign='center';ctx.fillText(meta.icon+' '+meta.name+' 면역',item.x+item.w/2,y+11);}ctx.textAlign='left';}
 }
@@ -1513,23 +1571,24 @@ function drawEnemy(e) {
   let spr, w, h, oy;
   if (e.kind === 'boss') { const br = 1 + Math.sin(G.time * 2.2 + e.id) * .03; spr = bossSprite; h = 140 * br; w = 140 * 260 / 340 / Math.sqrt(br); oy = -h + 12; }
   else { spr = MOB_SPR[e.kind]; w = h = e.r * 2.5; oy = -h * .62; }
-  const x = e.x - w / 2 + shake, y = e.y + oy + bob;
+  if (e.jump) { ctx.save(); ctx.setLineDash([8, 6]); ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 4; circ(ctx, e.jump.x1, e.jump.y1, 34); ctx.stroke(); ctx.restore(); } // 보스 점프 착지 지점
+  const x = e.x - w / 2 + shake, y = e.y + oy + bob - (e.lift || 0);
   if (e.kind === 'boss') { // 보스 색 기운
     const rgb = (BOSS_LOOK[bossStyle] || BOSS_LOOK.classic).aura, a = .3 + Math.sin(G.time * 3 + e.id) * .1, cy = y + h * .45, rr = h * .62;
     const gl = ctx.createRadialGradient(e.x, cy, 10, e.x, cy, rr); gl.addColorStop(0, `rgba(${rgb},${a})`); gl.addColorStop(1, `rgba(${rgb},0)`); ctx.fillStyle = gl; circ(ctx, e.x, cy, rr); ctx.fill();
   }
   ctx.drawImage(spr, x, y, w, h);
   if (e.hitT > 0) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = .45; ctx.drawImage(spr, x, y, w, h); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; }
-  if(e.kind==='ember'||e.kind==='stone')drawMobAffinity(e,y);
+  if(e.kind==='ember'||e.kind==='stone'||e.kind==='split'||e.kind==='heal')drawMobAffinity(e,y);
   if (e.frozen > 0) { ctx.fillStyle = 'rgba(150,220,255,.35)'; circ(ctx, e.x, y + h * .55, e.r * 1.15); ctx.fill(); ctx.font = '14px sans-serif'; ctx.fillText('❄️', e.x + e.r * .6, y + 6); }
   if (e.kind !== 'boss') {
     ctx.fillStyle = '#2a1a1a'; ctx.fillRect(e.x - 16, y - 7, 32, 5);
     ctx.fillStyle = '#ff5d5d'; ctx.fillRect(e.x - 16, y - 7, 32 * e.hp / e.maxHp, 5);
   } else if (e.say && G.speechBossId === e.id && !G.banner) {
-    ctx.font = 'bold 14px sans-serif'; const tw = ctx.measureText(e.say.text).width + 18, bx = e.x - tw / 2, by = y - 30;
+    ctx.font = 'bold 14px sans-serif'; const tw = ctx.measureText(e.say.text).width + 18, bx = clamp(e.x - tw / 2, 8, W - tw - 8), by = Math.max(4, y - 30), tailX = clamp(e.x, bx + 12, bx + tw - 12); // 입구(화면 밖)에서 나와도 말풍선은 화면 안에
     ctx.fillStyle = '#fff'; rrect(ctx, bx, by, tw, 26, 10); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(e.x - 6, by + 25); ctx.lineTo(e.x + 4, by + 34); ctx.lineTo(e.x + 8, by + 25); ctx.fill();
-    ctx.fillStyle = '#222'; ctx.textAlign = 'center'; ctx.fillText(e.say.text, e.x, by + 18); ctx.textAlign = 'left';
+    ctx.beginPath(); ctx.moveTo(tailX - 6, by + 25); ctx.lineTo(clamp(e.x + 4, bx + 6, bx + tw - 6), by + 34); ctx.lineTo(tailX + 8, by + 25); ctx.fill();
+    ctx.fillStyle = '#222'; ctx.textAlign = 'center'; ctx.fillText(e.say.text, bx + tw / 2, by + 18); ctx.textAlign = 'left';
   }
   if (G.hero.focus === e) { ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]); ell(ctx, e.x, e.y + (e.kind === 'boss' ? 6 : 14), e.r + 6, e.r * .45); ctx.stroke(); ctx.setLineDash([]); }
 }
@@ -1676,6 +1735,7 @@ function drawBanner() {
 let playSpeed=1;
 function setPlaySpeed(value){playSpeed=value;$('speedOption').textContent='⚙ ×'+value;document.querySelectorAll('.speedChoice').forEach(b=>b.classList.toggle('on',Number(b.dataset.speed)===value));$('speedMenu').classList.add('hidden');}
 $('speedOption').onclick=()=> $('speedMenu').classList.toggle('hidden');
+$('musicToggle').onclick=e=>{e.stopPropagation();toggleMusic();};syncMusicBtn();
 document.querySelectorAll('.speedChoice').forEach(b=>b.onclick=()=>setPlaySpeed(Number(b.dataset.speed)));
 function syncPlayToggle(){const btn=$('playToggle');if(!btn)return;const prep=G.phase==='setPrep',paused=G.phase==='paused';btn.textContent=prep?'▶ 시작':paused?'▶ 계속':'Ⅱ 일시정지';btn.setAttribute('aria-label',prep?'다음 세트 시작':paused?'게임 다시 시작':'게임 일시정지');btn.disabled=G.phase==='quiz'||G.phase==='end'||G.phase==='intermission';}
 function togglePlay(){if(G.phase==='setPrep'){G.phase='mobs';G.banner=null;G.spawnT=Math.max(G.spawnT||0,.9);}else if(G.phase==='paused'){G.phase=G.resumePhase||'mobs';}else if(G.phase!=='quiz'&&G.phase!=='end'){G.resumePhase=G.phase;G.phase='paused';}syncPlayToggle();}
@@ -1693,7 +1753,7 @@ function updateHud() {
 function updateTowerBar() {
   $('tokenText').textContent = G.tokens;$('towerLimitText').textContent=towerCount();
   $('tokenBadge').classList.toggle('available',G.tokens>0);
-  document.querySelectorAll('.tbtn').forEach(b => { const type=b.dataset.type,meta=TOWER_META[type],cost=TOWER[type]?.cost||1;b.innerHTML=`<i>${meta.icon}</i>${meta.name}<small>${meta.hint}</small>`;b.disabled=G.tokens<cost;b.classList.toggle('on',G.placing===type); });
+  document.querySelectorAll('.tbtn').forEach(b => { const type=b.dataset.type,meta=TOWER_META[type],cost=towerPlaceCost(type);b.innerHTML=`<i>${meta.icon}</i>${meta.name}<small>${type!=='mom'&&startTowerLevel()>1?'Lv'+startTowerLevel()+' · 토큰 '+cost:meta.hint}</small>`;b.disabled=G.tokens<cost;b.classList.toggle('on',G.placing===type); });
   updateUpgradePanel();
 }
 $('upgradeButton').onclick=upgradeSelectedTower;
@@ -1703,7 +1763,7 @@ $('upgradeClose').onclick=()=>{G.selectedTowerId=null;updateUpgradePanel();};
 const DRAG_LIFT = 46; // 터치일 때 손가락에 가리지 않게 그림자를 위로 띄움
 function dragPoint(e) { const r = cv.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return null; const over = document.elementFromPoint(e.clientX, e.clientY); if (over && over.closest('#towerBar,#hud')) return null; const p = toLogical(e); if (G.drag && G.drag.touch) p.y -= DRAG_LIFT; return p; }
 document.querySelectorAll('.tbtn').forEach(b => b.addEventListener('pointerdown', e => {
-  e.stopPropagation(); e.preventDefault(); G.selectedTowerId=null; updateUpgradePanel(); if (G.tokens < (TOWER[b.dataset.type]?.cost||1)) return;
+  e.stopPropagation(); e.preventDefault(); G.selectedTowerId=null; updateUpgradePanel(); if (G.tokens < towerPlaceCost(b.dataset.type)) return;
   if(b.dataset.type==='mom'){activateMotherTower();return;}
   if (G.phase === 'quiz' || G.phase === 'end') return;
   const was = G.placing === b.dataset.type; G.placing = b.dataset.type; G.pointer = null;
@@ -1759,7 +1819,7 @@ function activateMotherTower(){
   for(const boss of activeBosses){const dmg=Math.max(1,Math.round(boss.maxHp*.12));damage(boss,dmg,'#ffd166','mom');ring(boss.x,boss.y-30,18,110,'#ffd166',.55,5);}
   banner('👩‍👧 엄마 등장!','엄마가 몹 '+count+'마리를 정리했어요',1.6);floatText(x,y-70,'엄마가 몹 '+count+'마리 정리 · 보스에게 최대 체력 12% 피해','#ffd166',19,1.4);ring(x,y,20,500,'#ffd166',.8,8);sfx('mom',1,0);updateTowerBar();
 }
-function placeTower(x,y,type){if(type==='mom'){activateMotherTower();return;}const cost=TOWER[type].cost||1;if(G.tokens<cost)return;const tower={id:++uid,type,x,y,level:1,cd:.3,anim:.4};G.towers.push(tower);G.selectedTowerId=null;G.tokens-=cost;if(G.tokens<1)G.placing=null;sfx('place',1,0);ring(x,y,10,60,'#ffd166',.5,4);burst(x,y,'#ffd166',14);updateTowerBar();}
+function placeTower(x,y,type){if(type==='mom'){activateMotherTower();return;}const cost=towerPlaceCost(type);if(G.tokens<cost)return;const tower={id:++uid,type,x,y,level:startTowerLevel(),cd:.3,anim:.4};G.towers.push(tower);G.selectedTowerId=null;G.tokens-=cost;if(G.tokens<cost)G.placing=null;sfx('place',1,0);ring(x,y,10,60,'#ffd166',.5,4);burst(x,y,'#ffd166',14);updateTowerBar();}
 
 /* =========================================================
    퀴즈 (계산·구구단 / 영어 / OX 과학 상식, 중복 방지)
@@ -1858,7 +1918,7 @@ function makeQuiz(depth=0) {
   return depth<2?makeQuiz(depth+1):genQuiz(quizLevel);
 }
 let quizReason = 'boss', quizResumePhase = 'mobs', quizTimeout = null;
-function continueAfterBossQuiz(){const wave=BOSS_INFO[bossType].wave;if(wave===4&&currentSet<3){$('inter').classList.add('hidden');advanceWave();return;}G.phase='intermission';$('interText').textContent=wave<4?'다음 웨이브가 곧 시작됩니다.':'모든 세트를 클리어했어요!';$('inter').classList.remove('hidden');syncPlayToggle();if(wave<4)setTimeout(advanceWave,1600);else setTimeout(()=>showResult(true),900);}
+function continueAfterBossQuiz(){const wave=BOSS_INFO[bossType].wave;if(wave===4&&currentSet<SET_COUNT){$('inter').classList.add('hidden');advanceWave();return;}G.phase='intermission';$('interText').textContent=wave<4?'다음 웨이브가 곧 시작됩니다.':'모든 세트를 클리어했어요!';$('inter').classList.remove('hidden');syncPlayToggle();if(wave<4)setTimeout(advanceWave,1600);else setTimeout(()=>showResult(true),900);}
 function showQuiz(reason='boss'){
   quizReason=reason;quizResumePhase=G.phase;clearTimeout(quizTimeout);showSelectedSceneImage('quizTaunt','');$('quizTimerFill').style.width='100%';$('quizTimerFill').style.transition='none';requestAnimationFrame(()=>{$('quizTimerFill').style.transition='width '+(quizTimeMs()/1000)+'s linear';$('quizTimerFill').style.width='0%';});document.querySelector('#quiz .card h2')?.replaceChildren(document.createTextNode(reason==='boss'?'🎉 보스 처치!':'⏱️ 돌발 퀴즈!'));
   G.phase='quiz';G.placing=null;updateTowerBar();syncPlayToggle();const q=makeQuiz();$('qKind').textContent=q.kind+' ('+q.choices.length+'지선다)';$('qText').textContent=q.text;$('qText').classList.toggle('long',q.kind.startsWith('O/X'));$('qFeedback').textContent='';const box=$('qChoices');box.innerHTML='';
@@ -1886,7 +1946,7 @@ function answerQuiz(btn, ok, ans) {
 function advanceWave() {
   const wave=BOSS_INFO[bossType].wave;
   let nextType=LEVELS.find(t=>BOSS_INFO[t].wave===wave+1);
-  if(!nextType){if(currentSet>=3){showResult(true);return;}const recovered=G.towers.reduce((n,t)=>n+(t.type==='mom'?0:towerInvested(t)),0);enterSetPrep(currentSet+1,{baseHp:G.baseHp,energy:G.energy,tokens:G.tokens+recovered+(BAL.setBonus[currentSet]||0),kills:G.kills,qt:G.quizTotal||0,qr:G.quizRight||0},'기존 타워를 회수했어요. 새 경로에 다시 배치한 뒤 ▶ 시작을 누르세요.');return;}
+  if(!nextType){if(currentSet>=SET_COUNT){showResult(true);return;}const recovered=G.towers.reduce((n,t)=>n+(t.type==='mom'?0:towerInvested(t)),0);enterSetPrep(currentSet+1,{baseHp:G.baseHp,energy:G.energy,tokens:G.tokens+recovered+(BAL.setBonus[currentSet]||0),kills:G.kills,qt:G.quizTotal||0,qr:G.quizRight||0},'기존 타워를 회수했어요. 새 경로에 다시 배치한 뒤 ▶ 시작을 누르세요.');return;}
   const keep = { baseHp: G.baseHp, energy: G.energy, tokens: G.tokens, towers: G.towers.map(t => ({...t})), kills: G.kills, qt:G.quizTotal||0, qr:G.quizRight||0 };
   bossType = nextType; rebuildSprites(); resetGame();
   G.baseHp = keep.baseHp; G.energy = keep.energy; G.tokens = keep.tokens + BAL.waveBonus; G.towers = keep.towers; G.kills = keep.kills; G.quizTotal=keep.qt; G.quizRight=keep.qr;
@@ -1896,9 +1956,9 @@ function advanceWave() {
   banner(SET_NAMES[currentSet-1]+' '+currentSet+'세트 · Wave '+BOSS_INFO[bossType].wave, '클리어 보너스 토큰 +'+BAL.waveBonus+' · 이번 웨이브도 함께 막아내요!', 2.3);syncPlayToggle();
 }
 
-// ===== 세트 저장: 2·3세트 시작 시점을 기기에 저장 → 지거나 새로고침해도 그 세트부터 다시. 게임 종료·완전 승리·새 게임이면 지움 =====
+// ===== 세트 저장: 2세트 이후 세트 시작 시점을 기기에 저장 → 지거나 새로고침해도 그 세트부터 다시. 게임 종료·완전 승리·새 게임이면 지움 =====
 const SET_SAVE_KEY='unniDefense2.setSave.v1';
-function readSetSave(){try{const v=JSON.parse(localStorage.getItem(SET_SAVE_KEY)||'null');return v&&v.set>=2&&v.set<=3&&v.baseHp>0?v:null;}catch{return null;}}
+function readSetSave(){try{const v=JSON.parse(localStorage.getItem(SET_SAVE_KEY)||'null');return v&&v.set>=2&&v.set<=SET_COUNT&&v.baseHp>0?v:null;}catch{return null;}}
 function writeSetSave(keep){try{localStorage.setItem(SET_SAVE_KEY,JSON.stringify({set:currentSet,baseHp:keep.baseHp,tokens:keep.tokens,kills:keep.kills||0,qt:keep.qt||0,qr:keep.qr||0,savedAt:Date.now()}));}catch{}}
 function clearSetSave(){try{localStorage.removeItem(SET_SAVE_KEY);}catch{}}
 function syncContinueBtn(){const v=readSetSave(),b=$('continueBtn');if(!b)return;b.classList.toggle('hidden',setupStep!==3||!v);if(v)b.textContent='💾 '+v.set+'세트부터 이어하기 (하트 '+v.baseHp+' · 토큰 '+v.tokens+')';}
@@ -1913,16 +1973,16 @@ function resumeFromSave(v){enterSetPrep(v.set,v,'저장된 '+v.set+'세트 시�
 function showResult(win) {
   if(win)clearSetSave();const save=win?null:readSetSave();
   $('setRetryBtn').classList.toggle('hidden',!save);if(save)$('setRetryBtn').textContent='💾 '+save.set+'세트부터 다시 하기';
-  $('retryBtn').textContent=save?'1세트부터':'다시 하기';
+  $('retryBtn').textContent=save?START_SET+'세트부터':'다시 하기';
   G.phase = 'end';syncPlayToggle(); $('inter').classList.add('hidden');
-  $('rTitle').textContent = win ? '🏆 3세트 모두 지켰어요!' : '💥 언니랑 엄마랑 만났어요';
+  $('rTitle').textContent = win ? '🏆 '+SET_COUNT+'세트 모두 지켰어요!' : '💥 언니랑 엄마랑 만났어요';
   $('rSub').textContent = win ? '우리집을 끝까지 지켜냈어요!' : '우리집을 지키지 못했어요. 타워를 더 알맞게 배치해 다시 도전해요.';
   showSelectedSceneImage('failScene',win?'':failImageURL);showSelectedSceneImage('successScene',win?successImageURL:'');
   $('rStats').innerHTML = `<div><b>${G.kills}</b>처치</div><div><b>${G.baseHp}/3</b>우리집 하트</div><div><b>${G.towers.filter(t=>t.type!=='mom').length}</b>설치 타워</div><div><b>${G.quizRight||0}/${G.quizTotal||0}</b>퀴즈 정답</div>`;
   $('result').classList.remove('hidden');
 }
 $('setRetryBtn').onclick = () => { const v=readSetSave(); if(!v)return; syncGameMusic(); resumeFromSave(v); };
-$('retryBtn').onclick = () => { clearSetSave(); G.quizTotal=0;G.quizRight=0;currentSet=1;setPathForSet(1);bossType = 'mouth'; rebuildSprites(); resetGame(); };
+$('retryBtn').onclick = () => { clearSetSave(); G.quizTotal=0;G.quizRight=0;currentSet=1;setPathForSet(1);bossType = 'mouth'; rebuildSprites(); resetGame(); startFromTestSet(); };
 $('remakeBtn').onclick = () => {
   $('game').classList.add('hidden'); $('setup').classList.remove('hidden'); document.body.classList.remove('ingame'); running = false; stopMusic(); syncContinueBtn(); fitSetup();
 };
@@ -1939,10 +1999,11 @@ function startGame(save) {
     try { const full=document.documentElement.requestFullscreen?.(); if(full?.then)full.then(()=>{try{const locked=screen.orientation?.lock?.('landscape');if(locked?.catch)locked.catch(()=>{});}catch{}}).catch(()=>{}); } catch {}
   }
   G.quizTotal=0;G.quizRight=0;  currentSet=1;setPathForSet(1);bossType = 'mouth'; rebuildSprites(); fit(); resetGame();syncPlayToggle();
-  if (save) resumeFromSave(save); else clearSetSave();
+  if (save) resumeFromSave(save); else { clearSetSave(); startFromTestSet(); }
   syncGameMusic();
   if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); }
 }
+function startFromTestSet(){if(START_SET>1)enterSetPrep(START_SET,{baseHp:3,energy:0,tokens:START_TOKENS,kills:0},START_SET+'세트부터 시작해요(시험판). 타워를 배치한 뒤 ▶ 시작을 누르세요.');}
 $('startBtn').onclick = () => startGame(null);
 $('continueBtn').onclick = () => { const v = readSetSave(); if (v) startGame(v); else syncContinueBtn(); };
 function loop(now) {
