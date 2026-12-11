@@ -984,12 +984,14 @@ function makeBg() {
   }
   // 세트별 몹 소환 입구와 장소 표식
   const cy0 = PATH[0][1];
+  // 4·5세트는 입구가 화면 맨 위라 표지판이 HUD에 가려짐 → 길과 겹치지 않는 자리로 옮김 (4세트는 세로 길 사이라 74% 크기)
+  const SIGN_AT={4:{dx:146,dy:170,k:.74},5:{dx:0,dy:117,k:1}}[currentSet];g.save();if(SIGN_AT){g.translate(SIGN_AT.dx,SIGN_AT.dy);g.scale(SIGN_AT.k,SIGN_AT.k);}
   g.fillStyle='rgba(28,20,28,.72)';rrect(g,12,cy0-69,132,38,9);g.fill();g.fillStyle=theme.sign;rrect(g,16,cy0-73,132,38,9);g.fill();
   g.strokeStyle=theme.accent;g.lineWidth=3;g.strokeRect(20,cy0-68,124,28);
   if(currentSet===1){g.fillStyle='#f3dfb1';g.fillRect(25,cy0-63,19,18);g.fillRect(119,cy0-63,19,18);g.strokeStyle='#72523a';g.lineWidth=2;g.strokeRect(25,cy0-63,19,18);g.strokeRect(119,cy0-63,19,18);}
   else if(currentSet===2){g.fillStyle=theme.accent;g.beginPath();g.moveTo(29,cy0-45);g.lineTo(37,cy0-64);g.lineTo(45,cy0-45);g.closePath();g.fill();g.fillStyle='#fff';g.fillRect(119,cy0-61,18,15);g.fillStyle='#333';g.fillRect(122,cy0-58,12,2);g.fillRect(122,cy0-53,9,2);}
   else{g.fillStyle='#f2e6c4';g.fillRect(27,cy0-62,17,21);g.fillRect(120,cy0-62,17,21);g.strokeStyle='#765d4c';g.lineWidth=1.5;g.strokeRect(27,cy0-62,17,21);g.strokeRect(120,cy0-62,17,21);g.fillStyle='#d3a856';g.fillRect(30,cy0-58,11,2);g.fillRect(123,cy0-58,11,2);}
-  g.fillStyle='#fff';g.font='900 15px sans-serif';g.textAlign='center';g.fillText(SET_NAMES[currentSet-1]+' 입구',82,cy0-49);g.textAlign='left';
+  g.fillStyle='#fff';g.font='900 15px sans-serif';g.textAlign='center';g.fillText(SET_NAMES[currentSet-1]+' 입구',82,cy0-49);g.textAlign='left';g.restore();
   if(currentSet===3){const ey=SET3_SECOND_PATH[0][1];g.fillStyle='rgba(28,20,28,.72)';rrect(g,12,ey-69,132,31,8);g.fill();g.fillStyle=theme.sign;rrect(g,16,ey-73,132,31,8);g.fill();g.strokeStyle=theme.accent;g.lineWidth=2;g.strokeRect(20,ey-69,124,23);g.fillStyle='#fff';g.font='900 13px sans-serif';g.textAlign='center';g.fillText('독서실 2번 입구',82,ey-53);g.textAlign='left';}
   return c;
 }
@@ -1559,9 +1561,10 @@ function drawTower(t) {
   if (t.disabled > 0) { ctx.globalAlpha = 1; ctx.font = '900 11px sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.strokeText('정지', x, y - 72); ctx.fillStyle = '#d9f5ff'; ctx.fillText('정지', x, y - 72); }
   ctx.textAlign = 'left'; ctx.restore();
 }
+// 분열·치유 몹 머리 위 한 줄 표시 (글자·배경·테두리 색만 다름)
+const AFF_TAG={split:{text:'💥 쓰러지면 둘로',bg:'rgba(16,48,45,.95)',line:'#7ff0df'},heal:{text:'💚 주변 몹 회복',bg:'rgba(20,60,32,.95)',line:'#5be37f'}};
 function drawMobAffinity(e,topY){
-  if(e.kind==='split'){const x=e.x-46,y=topY-18,w=92;ctx.fillStyle='rgba(16,48,45,.95)';rrect(ctx,x,y,w,15,5);ctx.fill();ctx.strokeStyle='#7ff0df';ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle='#fff';ctx.font='900 9px sans-serif';ctx.textAlign='center';ctx.fillText('💥 쓰러지면 둘로',e.x,y+11);ctx.textAlign='left';return;}
-  if(e.kind==='heal'){const x=e.x-46,y=topY-18,w=92;ctx.fillStyle='rgba(20,60,32,.95)';rrect(ctx,x,y,w,15,5);ctx.fill();ctx.strokeStyle='#5be37f';ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle='#fff';ctx.font='900 9px sans-serif';ctx.textAlign='center';ctx.fillText('💚 주변 몹 회복',e.x,y+11);ctx.textAlign='left';return;}
+  const tag=AFF_TAG[e.kind];if(tag){const x=e.x-46,y=topY-18,w=92;ctx.fillStyle=tag.bg;rrect(ctx,x,y,w,15,5);ctx.fill();ctx.strokeStyle=tag.line;ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle='#fff';ctx.font='900 9px sans-serif';ctx.textAlign='center';ctx.fillText(tag.text,e.x,y+11);ctx.textAlign='left';return;}
   if(e.kind==='ember'){const x=e.x-51,y=topY-20,w=102;ctx.fillStyle='rgba(75,25,20,.95)';rrect(ctx,x,y,w,16,5);ctx.fill();ctx.strokeStyle=RANGE_STYLE.fire.stroke;ctx.lineWidth=1.7;ctx.stroke();ctx.fillStyle='#fff';ctx.font='900 9px sans-serif';ctx.textAlign='center';ctx.fillText(TOWER_META.fire.icon+' 불꽃·주인공만 피해',e.x,y+11);ctx.textAlign='left';}
   else if(e.kind==='stone'){const y=topY-19,items=[{x:e.x-75,w:72,type:'stop'},{x:e.x+3,w:82,type:'push'}];for(const item of items){const meta=TOWER_META[item.type],style=RANGE_STYLE[item.type];ctx.fillStyle='rgba(20,16,35,.95)';rrect(ctx,item.x,y,item.w,16,4);ctx.fill();ctx.strokeStyle=style.stroke;ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle=style.stroke;ctx.font='900 8px sans-serif';ctx.textAlign='center';ctx.fillText(meta.icon+' '+meta.name+' 면역',item.x+item.w/2,y+11);}ctx.textAlign='left';}
 }
